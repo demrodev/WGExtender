@@ -1,0 +1,69 @@
+# WGExtender — русский шаблон config.yml.
+# Английская версия по умолчанию: src/main/resources/config.yml
+# Лицензия: GNU GPL v3.0, см. LICENSE.
+#
+# WGExtender — лимиты WorldGuard по группам LuckPerms.
+#
+# Все значения объёма считаются в блоках: (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1).
+# -1 означает «без ограничения», 0 — «запрещено».
+
+settings:
+  # Группа, чьи лимиты применяются, если у игрока нет ни одной настроенной группы.
+  fallback-group: default
+
+  # HIGHEST_WEIGHT — выбрать самую приоритетную группу LuckPerms из всех,
+  #                  которые наследует игрок (учитывается вес группы).
+  # PRIMARY       — использовать основную (primary) группу игрока.
+  group-selection: HIGHEST_WEIGHT
+
+  # GLOBAL     — количество и суммарный объём считаются по всем мирам.
+  # PER_WORLD  — отдельно для каждого мира.
+  region-scope: GLOBAL
+
+  # Проверять лимиты при изменении границ существующего привата (/rg redefine).
+  enforce-redefine: true
+
+  # Разрешать снятие флага, который сейчас запрещён группе.
+  # Это позволяет игроку убрать старый флаг после смены группы.
+  allow-flag-unset: true
+
+  # Подробные сообщения в консоль о причинах отказа.
+  debug: false
+
+# Лимиты групп. Ключ — имя группы LuckPerms (регистр не важен).
+# Если игрок состоит в нескольких группах, выбор зависит от group-selection.
+limits:
+  default:
+    max-regions: 2
+    max-region-volume: 10000
+    max-total-volume: 20000
+    flags:
+      # Пустой allow = разрешены все флаги, кроме перечисленных в deny.
+      # "*" в allow разрешает все флаги.
+      allow:
+        - pvp
+        - use
+        - chest-access
+        - greeting
+        - farewell
+      deny:
+        - tnt
+        - creeper-explosion
+        - other-explosion
+
+  vip:
+    max-regions: 5
+    max-region-volume: 50000
+    max-total-volume: 150000
+    flags:
+      allow:
+        - "*"
+      deny: [ ]
+
+  premium:
+    max-regions: -1
+    max-region-volume: -1
+    max-total-volume: -1
+    flags:
+      allow: [ ]
+      deny: [ ]

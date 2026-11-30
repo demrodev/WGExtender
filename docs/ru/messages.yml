@@ -1,0 +1,53 @@
+# WGExtender — русский шаблон messages.yml.
+# Английская версия по умолчанию: src/main/resources/messages.yml
+# Лицензия: GNU GPL v3.0, см. LICENSE.
+#
+# WGExtender messages.
+#
+# Поддерживаются:
+#   • HEX:          &#00E5FF, &x&0&0&E&5&F&F
+#   • Legacy:       &c, &l, &r
+#   • MiniMessage:  <gradient:#00E5FF:#7A5CFF>, <bold>, <newline>
+#   • Hover:        <hover:show_text:'Текст подсказки'>Наведи на меня</hover>
+#   • Click:        <click:suggest_command:'/wgextender help'>Нажми</click>
+#
+# Плейсхолдеры указываются в фигурных скобках: {prefix}, {player}, {max} и т.д.
+
+prefix: "&#00E5FF&lWG&#4DA3FF&lExtender &8» "
+no-permission: "{prefix}&cУ вас недостаточно прав."
+
+command:
+  usage: "{prefix}&7Использование: &f/wgextender <help|reload|info>"
+  players-only: "{prefix}&cЭту команду от имени консоли нужно указывать с игроком."
+  player-not-found: "{prefix}&cИгрок &f{player}&c не найден в сети."
+  reload-success: "{prefix}&aКонфигурация перезагружена. Групп: &f{groups}&a."
+  reload-failed: "{prefix}&cНе удалось перезагрузить WGExtender. Подробности в консоли."
+  version: "{prefix}&7Версия WGExtender: &f{version}"
+  help:
+    header: "<dark_gray>──────── <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>────────"
+    lines:
+      - "&7/wgextender help &8— &fэта справка"
+      - "&7/wgextender info [игрок] &8— &fлимиты и текущее использование"
+      - "&7/wgextender reload &8— &fперезагрузить конфигурацию"
+      - "<hover:show_text:'&7Лимиты WorldGuard по группам LuckPerms'><gray>Ограничения: приваты, объём, флаги</gray></hover>"
+  info:
+    header: "<dark_gray>──────── <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>────────"
+    player: "{prefix}&7Игрок: &f{player} &8| &7Группа: <hover:show_text:'&7Лимиты выбраны по этой группе LuckPerms'>&f{group}</hover>"
+    regions: "{prefix}&7Приваты: &f{current}&8/&f{max}"
+    volume: "{prefix}&7Суммарный объём: &f{current} &8(лимит региона: &f{max_region}&8)"
+    total: "{prefix}&7Лимит суммарного объёма: &f{max_total}"
+    flags-allowed: "{prefix}&7Разрешённые флаги: &f{flags}"
+    flags-denied: "{prefix}&7Запрещённые флаги: &f{flags}"
+
+limits:
+  no-selection: "{prefix}&cСначала выделите область WorldEdit в мире &f{world}&c (например, деревянным топориком)."
+  region-count: "{prefix}&cДостигнут лимит приватов: &f{current}&8/&f{max}&c. Удалите один из своих приватов."
+  region-volume: "{prefix}&cПриват &f{region}&c слишком большой: &f{volume} &cблоков, максимум &f{max}&c."
+  total-volume: "{prefix}&cСуммарный объём ваших приватов превысит лимит: &f{total} &cиз &f{max}&c."
+  flag-denied: "{prefix}&cФлаг &f{flag}&c запрещён для группы &f{group}&c."
+  internal-error: "{prefix}&cВнутренняя ошибка WGExtender. Администратор уже уведомлён."
+
+constants:
+  unlimited: "∞"
+  all: "все"
+  none: "нет"

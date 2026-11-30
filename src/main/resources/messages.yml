@@ -1,0 +1,51 @@
+# WGExtender messages.
+# Copyright (C) 2026 demrodev
+# Licensed under the GNU General Public License v3.0. See LICENSE.
+#
+# Supported formats:
+#   - HEX:         &#00E5FF, &x&0&0&E&5&F&F
+#   - Legacy:      &c, &l, &r
+#   - MiniMessage: <gradient:#00E5FF:#7A5CFF>, <bold>, <newline>
+#   - Hover:       <hover:show_text:'Hover text'>Hover me</hover>
+#   - Click:       <click:suggest_command:'/wgextender help'>Click me</click>
+#
+# Placeholders use curly braces: {prefix}, {player}, {max}, and so on.
+
+prefix: "&#00E5FF&lWG&#4DA3FF&lExtender &8> "
+no-permission: "{prefix}&cYou do not have permission to do that."
+
+command:
+  usage: "{prefix}&7Usage: &f/wgextender <help|reload|info>"
+  players-only: "{prefix}&cWhen run from the console, specify a player."
+  player-not-found: "{prefix}&cPlayer &f{player}&c is not online."
+  reload-success: "{prefix}&aConfiguration reloaded. Groups: &f{groups}&a."
+  reload-failed: "{prefix}&cFailed to reload WGExtender. Check the console for details."
+  version: "{prefix}&7WGExtender version: &f{version}"
+  help:
+    header: "<dark_gray>-------- <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>--------"
+    lines:
+      - "&7/wgextender help &8- &fthis help"
+      - "&7/wgextender info [player] &8- &flimits and current usage"
+      - "&7/wgextender reload &8- &freload configuration"
+      - "<hover:show_text:'&7WorldGuard limits by LuckPerms groups'><gray>Limits: regions, volume, flags</gray></hover>"
+  info:
+    header: "<dark_gray>-------- <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>--------"
+    player: "{prefix}&7Player: &f{player} &8| &7Group: <hover:show_text:'&7Limits are selected by this LuckPerms group'>&f{group}</hover>"
+    regions: "{prefix}&7Regions: &f{current}&8/&f{max}"
+    volume: "{prefix}&7Total volume: &f{current} &8(region limit: &f{max_region}&8)"
+    total: "{prefix}&7Total volume limit: &f{max_total}"
+    flags-allowed: "{prefix}&7Allowed flags: &f{flags}"
+    flags-denied: "{prefix}&7Denied flags: &f{flags}"
+
+limits:
+  no-selection: "{prefix}&cSelect a WorldEdit region in world &f{world}&c first (for example, with the wooden axe)."
+  region-count: "{prefix}&cRegion limit reached: &f{current}&8/&f{max}&c. Delete one of your regions."
+  region-volume: "{prefix}&cRegion &f{region}&c is too large: &f{volume} &cblocks, maximum &f{max}&c."
+  total-volume: "{prefix}&cYour total region volume would exceed the limit: &f{total} &cof &f{max}&c."
+  flag-denied: "{prefix}&cFlag &f{flag}&c is not allowed for group &f{group}&c."
+  internal-error: "{prefix}&cInternal WGExtender error. The administrator has been notified."
+
+constants:
+  unlimited: "unlimited"
+  all: "all"
+  none: "none"

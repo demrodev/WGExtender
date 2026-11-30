@@ -1,0 +1,59 @@
+name: WGExtender
+version: '${project.version}'
+main: me.demro.wgextender.WGExtender
+api-version: '1.21'
+load: POSTWORLD
+author: demrodev
+website: https://demro.space
+description: 'WorldGuard addon: LuckPerms group limits for region count, volume and flags.'
+depend:
+  - WorldGuard
+  - WorldEdit
+  - LuckPerms
+
+# Paper downloads these artifacts and injects them into the plugin classloader.
+libraries:
+  - org.apache.commons:commons-text:1.15.0
+
+commands:
+  wgextender:
+    description: Управление WGExtender
+    usage: /wgextender <help|reload|info>
+    aliases: [ wge, wgext ]
+
+permissions:
+  wgextender.use:
+    description: Базовый доступ к справке WGExtender
+    default: true
+  wgextender.admin:
+    description: Административные команды WGExtender
+    default: op
+    children:
+      wgextender.admin.reload: true
+      wgextender.admin.info: true
+      wgextender.admin.info.others: true
+  wgextender.admin.reload:
+    description: Перезагрузка WGExtender
+    default: op
+  wgextender.admin.info:
+    description: Просмотр лимитов и статистики
+    default: op
+  wgextender.admin.info.others:
+    description: Просмотр лимитов других игроков
+    default: op
+  wgextender.bypass:
+    description: Полный обход всех ограничений WGExtender
+    default: false
+    children:
+      wgextender.bypass.regions: true
+      wgextender.bypass.volume: true
+      wgextender.bypass.flags: true
+  wgextender.bypass.regions:
+    description: Обход лимита количества приватов
+    default: false
+  wgextender.bypass.volume:
+    description: Обход лимитов объёма приватов
+    default: false
+  wgextender.bypass.flags:
+    description: Обход ограничений флагов
+    default: false

@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to WGExtender are documented in this file.
+
+## [1.0.0] - 2026-11-30
+
+First public release.
+
+### Added
+
+- Region count limits by LuckPerms group.
+- Single region volume limits, calculated from the WorldEdit selection bounds.
+- Total owned region volume limits.
+- Per-group WorldGuard flag allow/deny policies with glob support.
+- Group selection by highest LuckPerms weight or primary group.
+- Global or per-world usage counting.
+- Command guards for `/rg claim`, `/rg define`, `/rg redefine` and `/rg flag`.
+- HEX, legacy ampersand, MiniMessage, hover and click message formats.
+- English default configuration and messages, with Russian templates in `docs/ru`.
+- `/wgextender help`, `/wgextender info` and `/wgextender reload`.
+- Granular bypass permissions.
+- Paper library loading through `plugin.yml`.
+- GNU General Public License v3.0.
+
+### Notes
+
+- WorldGuard 7 does not expose region create/modify events, so WGExtender checks
+  player commands before WorldGuard executes them.
+- WorldGuard's own command permissions are still required; WGExtender only adds
+  restrictions.
