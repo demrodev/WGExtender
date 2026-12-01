@@ -4,6 +4,18 @@
 
 # WGExtender
 
+[![Build](https://github.com/demrodev/WGExtender/actions/workflows/build.yml/badge.svg)](https://github.com/demrodev/WGExtender/actions/workflows/build.yml)
+[![SpigotMC](https://img.shields.io/badge/SpigotMC-WGExtender-orange)](https://www.spigotmc.org/resources/wgextender.141123/)
+[![GitHub release](https://img.shields.io/github/v/release/demrodev/WGExtender?label=release)](https://github.com/demrodev/WGExtender/releases)
+[![Paper](https://img.shields.io/badge/Paper-1.21.11-blue)](https://papermc.io/)
+[![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://adoptium.net/)
+[![WorldGuard](https://img.shields.io/badge/WorldGuard-7.0.17-2ea44f)](https://enginehub.org/worldguard)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/demrodev/WGExtender)](https://github.com/demrodev/WGExtender/issues)
+[![GitHub stars](https://img.shields.io/github/stars/demrodev/WGExtender?style=flat)](https://github.com/demrodev/WGExtender/stargazers)
+
+**Скачать:** [SpigotMC](https://www.spigotmc.org/resources/wgextender.141123/) · [GitHub Releases](https://github.com/demrodev/WGExtender/releases)
+
 > English documentation: [`README.md`](README.md).
 
 Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms,

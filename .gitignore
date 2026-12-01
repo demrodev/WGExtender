@@ -6,3 +6,10 @@ target/
 .classpath
 .project
 .settings/
+
+# Local SpigotMC publishing assets (kept out of the repository)
+docs/DOCUMENTATION.md
+docs/spigotmc/
+assets/logo-icon-96.png
+assets/social-preview.png
+assets/social-preview.svg
