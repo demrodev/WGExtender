@@ -17,7 +17,7 @@ prefix: "&#00E5FF&lWG&#4DA3FF&lExtender &8» "
 no-permission: "{prefix}&cУ вас недостаточно прав."
 
 command:
-  usage: "{prefix}&7Использование: &f/wgextender <help|reload|info>"
+  usage: "{prefix}&7Использование: &f/wgextender <help|reload|info|particles>"
   players-only: "{prefix}&cЭту команду от имени консоли нужно указывать с игроком."
   player-not-found: "{prefix}&cИгрок &f{player}&c не найден в сети."
   reload-success: "{prefix}&aКонфигурация перезагружена. Групп: &f{groups}&a."
@@ -29,7 +29,12 @@ command:
       - "&7/wgextender help &8— &fэта справка"
       - "&7/wgextender info [игрок] &8— &fлимиты и текущее использование"
       - "&7/wgextender reload &8— &fперезагрузить конфигурацию"
+      - "&7/wgextender particles [on|off] &8— &fвключить/выключить контур выделения"
       - "<hover:show_text:'&7Лимиты WorldGuard по группам LuckPerms'><gray>Ограничения: приваты, объём, флаги</gray></hover>"
+  particles:
+    enabled: "{prefix}&aКонтур выделения частицами включён."
+    disabled: "{prefix}&7Контур выделения частицами выключен."
+    usage: "{prefix}&7Использование: &f/wgextender particles [on|off]"
   info:
     header: "<dark_gray>──────── <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>────────"
     player: "{prefix}&7Игрок: &f{player} &8| &7Группа: <hover:show_text:'&7Лимиты выбраны по этой группе LuckPerms'>&f{group}</hover>"

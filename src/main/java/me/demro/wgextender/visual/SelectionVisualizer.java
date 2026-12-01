@@ -7,12 +7,13 @@ import me.demro.wgextender.region.RegionSelectionService;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -29,12 +30,13 @@ import java.util.UUID;
  */
 public final class SelectionVisualizer {
 
-    private static final String PERMISSION = "wgextender.selection.visualize";
+    public static final String PERMISSION = "wgextender.selection.visualize";
     private static final long INITIAL_DELAY_TICKS = 20L;
 
     private final JavaPlugin plugin;
     private final ConfigManager config;
     private final RegionSelectionService selections;
+    private final NamespacedKey preferenceKey;
     private final Map<UUID, CachedOutline> outlines = new HashMap<>();
 
     private BukkitTask task;
@@ -46,6 +48,7 @@ public final class SelectionVisualizer {
         this.plugin = plugin;
         this.config = config;
         this.selections = selections;
+        this.preferenceKey = new NamespacedKey(plugin, "selection_particles_enabled");
     }
 
     public void start() {
@@ -81,6 +84,33 @@ public final class SelectionVisualizer {
         start();
     }
 
+    /**
+     * Per-player preference. Missing data means enabled by default.
+     */
+    public boolean isPreferenceEnabled(@NotNull Player player) {
+        Byte value = player.getPersistentDataContainer().get(preferenceKey, PersistentDataType.BYTE);
+        return value == null || value != 0;
+    }
+
+    public void setPreference(@NotNull Player player, boolean enabled) {
+        if (enabled) {
+            player.getPersistentDataContainer().remove(preferenceKey);
+        } else {
+            player.getPersistentDataContainer().set(preferenceKey, PersistentDataType.BYTE, (byte) 0);
+            outlines.remove(player.getUniqueId());
+        }
+    }
+
+    public boolean togglePreference(@NotNull Player player) {
+        boolean enabled = !isPreferenceEnabled(player);
+        setPreference(player, enabled);
+        return enabled;
+    }
+
+    public boolean isVisible(@NotNull Player player) {
+        return player.hasPermission(PERMISSION) && isPreferenceEnabled(player);
+    }
+
     private void tick() {
         if (!config.isSelectionVisualizerEnabled()) {
             return;
@@ -91,7 +121,7 @@ public final class SelectionVisualizer {
             UUID playerId = player.getUniqueId();
             online.add(playerId);
 
-            if (!player.hasPermission(PERMISSION)) {
+            if (!isVisible(player)) {
                 outlines.remove(playerId);
                 continue;
             }

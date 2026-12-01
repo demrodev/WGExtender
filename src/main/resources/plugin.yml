@@ -18,7 +18,7 @@ libraries:
 commands:
   wgextender:
     description: Управление WGExtender
-    usage: /wgextender <help|reload|info>
+    usage: /wgextender <help|reload|info|particles>
     aliases: [ wge, wgext ]
 
 permissions:
@@ -58,5 +58,5 @@ permissions:
     description: Обход ограничений флагов
     default: false
   wgextender.selection.visualize:
-    description: Показывать контур выделения WorldEdit частицами
+    description: Показывать контур выделения частицами и использовать /wgextender particles
     default: true

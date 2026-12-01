@@ -2,6 +2,15 @@
 
 All notable changes to WGExtender are documented in this file.
 
+## [1.1.1] - 2026-12-01
+
+### Added
+
+- Per-player `/wgextender particles [on|off]` command to toggle the particle outline.
+- The preference is persisted in the player's persistent data container.
+- The particle outline remains enabled by default.
+- Command permission reuses `wgextender.selection.visualize` (`default: true`).
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

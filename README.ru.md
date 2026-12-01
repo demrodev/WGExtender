@@ -17,6 +17,8 @@
 - **Контур выделения частицами** — все 12 рёбер кубоида видны со всех сторон.
   Для больших выделений количество частиц автоматически уменьшается.
   Работает с WorldEdit и FastAsyncWorldEdit.
+- **Личное переключение частиц** — `/wgextender particles [on|off]`, по умолчанию
+  включено и сохраняется между входами.
 - **HEX, Legacy `&`, MiniMessage и Hover/Click** во всех сообщениях.
 - **Библиотеки из `plugin.yml`** — Paper сам скачивает и подключает `commons-text` (раздел `libraries`).
 - **Bootstrap-класс** — вся инициализация вынесена в `WGExtenderBootstrap`.
@@ -42,7 +44,7 @@ FAWE предоставляет WorldEdit API, поэтому работает �
 mvn clean package
 ```
 
-Готовый файл: `target/WGExtender-1.1.0.jar`.
+Готовый файл: `target/WGExtender-1.1.1.jar`.
 Maven-зависимости WorldGuard/WorldEdit/LuckPerms не шейдятся — они берутся с сервера. `commons-text` подключается Paper из `libraries`.
 
 ## Конфигурация
@@ -90,6 +92,8 @@ limits:
 - `max-selection-distance`: не рисовать контур, если игрок слишком далеко (`0` — без проверки).
 - `dust-color`, `dust-size`: цвет и размер частиц `DUST`.
 - Право `wgextender.selection.visualize` (по умолчанию `true`) управляет показом контура.
+- Игрок может включить или выключить контур командой `/wgextender particles [on|off]`.
+  Выбор сохраняется в persistent data container игрока; по умолчанию контур включён.
 
 ## Команды и права
 
@@ -97,6 +101,7 @@ limits:
 |---|---|
 | `/wgextender help` (`/wge`, `/wgext`) | Справка |
 | `/wgextender info [игрок]` | Лимиты и текущее использование |
+| `/wgextender particles [on\|off]` | Включить/выключить контур выделения |
 | `/wgextender reload` | Перезагрузка конфигурации |
 
 | Право | По умолчанию |
@@ -110,7 +115,11 @@ limits:
 | `wgextender.bypass.flags` | `false` |
 | `wgextender.selection.visualize` | `true` |
 
-Игрок может смотреть свои лимиты без административных прав. Права WorldGuard на `/rg claim`, `/rg define`, `/rg flag` продолжают действовать как обычно — WGExtender только добавляет ограничения сверху.
+Игрок может смотреть свои лимиты без административных прав. Право
+`wgextender.selection.visualize` также открывает доступ к личной команде
+`/wgextender particles [on|off]`. Права WorldGuard на `/rg claim`, `/rg define`,
+`/rg flag` продолжают действовать как обычно — WGExtender только добавляет
+ограничения сверху.
 
 ## Сообщения
 

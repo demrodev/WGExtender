@@ -17,6 +17,8 @@ and visualizes WorldEdit selections with particles. Compatible with **FastAsyncW
 - **Flexible group selection** — highest LuckPerms group weight or primary group.
 - **Particle selection outline** — draws all cuboid edges from every side, with automatic
   particle thinning for large selections. Works with WorldEdit and FastAsyncWorldEdit.
+- **Per-player particle toggle** — `/wgextender particles [on|off]`, enabled by default
+  and persisted across sessions.
 - **HEX, legacy `&`, MiniMessage, hover and click** support in every message.
 - **Plugin libraries from `plugin.yml`** — Paper downloads and loads `commons-text` automatically.
 - **Bootstrap class** — startup and reload logic lives in `WGExtenderBootstrap`.
@@ -44,7 +46,7 @@ FastAsyncWorldEdit 2.16.3 and LuckPerms 5.5.71.
 ## Installation
 
 1. Install Paper 1.21.11, WorldGuard, WorldEdit and LuckPerms.
-2. Put `WGExtender-1.1.0.jar` into the server's `plugins` directory.
+2. Put `WGExtender-1.1.1.jar` into the server's `plugins` directory.
 3. Start the server. Paper will download the required `commons-text` library.
 4. Edit `plugins/WGExtender/config.yml` and `plugins/WGExtender/messages.yml`.
 5. Apply changes with `/wgextender reload`.
@@ -55,7 +57,7 @@ FastAsyncWorldEdit 2.16.3 and LuckPerms 5.5.71.
 mvn clean package
 ```
 
-The output jar is `target/WGExtender-1.1.0.jar`.
+The output jar is `target/WGExtender-1.1.1.jar`.
 
 WorldGuard, WorldEdit and LuckPerms are `provided` dependencies and are not shaded.
 `commons-text` is declared in the `libraries` section of `plugin.yml` and is loaded by Paper at runtime.
@@ -127,7 +129,9 @@ limits:
 
 The outline draws all 12 edges of the cuboid and is refreshed continuously, so it also
 updates after wand clicks and WorldEdit/FAWE selection commands. Each player must have
-the `wgextender.selection.visualize` permission.
+the `wgextender.selection.visualize` permission. Players can toggle their own outline
+with `/wgextender particles [on|off]`; the preference is stored in the player's
+persistent data container and defaults to enabled.
 
 ### Group limits
 
@@ -160,6 +164,7 @@ The Russian README is available at [`README.ru.md`](README.ru.md).
 |---|---|
 | `/wgextender help` (`/wge`, `/wgext`) | Show help |
 | `/wgextender info [player]` | Show limits and current usage |
+| `/wgextender particles [on\|off]` | Toggle your particle selection outline |
 | `/wgextender reload` | Reload configuration and messages |
 
 | Permission | Default |
@@ -174,8 +179,10 @@ The Russian README is available at [`README.ru.md`](README.ru.md).
 | `wgextender.selection.visualize` | `true` |
 
 Players can view their own limits without administrative permissions.
-WorldGuard's own permissions for `/rg claim`, `/rg define`, `/rg redefine` and
-`/rg flag` are still required; WGExtender only adds restrictions on top.
+`wgextender.selection.visualize` also controls access to the personal
+`/wgextender particles [on|off]` toggle. WorldGuard's own permissions for
+`/rg claim`, `/rg define`, `/rg redefine` and `/rg flag` are still required;
+WGExtender only adds restrictions on top.
 
 ## Messages
 

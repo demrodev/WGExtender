@@ -6,6 +6,7 @@ import me.demro.wgextender.config.MessageService;
 import me.demro.wgextender.limit.FlagPolicy;
 import me.demro.wgextender.limit.GroupLimit;
 import me.demro.wgextender.region.RegionUsage;
+import me.demro.wgextender.visual.SelectionVisualizer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -54,6 +55,8 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
             case "help", "?" -> sendHelp(sender, messages);
             case "reload" -> reload(sender, bootstrap);
             case "info", "limits" -> info(sender, bootstrap, args);
+            case "particles", "particle", "visualizer", "viz" ->
+                    particles(sender, bootstrap, args);
             case "version" -> messages.send(sender, "command.version",
                     "version", plugin.getPluginMeta().getVersion());
             default -> messages.send(sender, "command.usage");
@@ -136,6 +139,47 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
         messages.send(sender, "command.info.flags-denied", "flags", formatDeniedFlags(flags, messages));
     }
 
+    private void particles(@NotNull CommandSender sender,
+                           @NotNull WGExtenderBootstrap bootstrap,
+                           @NotNull String[] args) {
+        MessageService messages = bootstrap.getMessages();
+        if (!(sender instanceof Player player)) {
+            messages.send(sender, "command.players-only");
+            return;
+        }
+        if (!player.hasPermission(SelectionVisualizer.PERMISSION)) {
+            messages.send(sender, "no-permission");
+            return;
+        }
+        if (args.length > 2) {
+            messages.send(sender, "command.particles.usage");
+            return;
+        }
+
+        SelectionVisualizer visualizer = bootstrap.getSelectionVisualizer();
+        boolean enabled;
+        if (args.length == 1) {
+            enabled = visualizer.togglePreference(player);
+        } else {
+            String value = args[1].toLowerCase(Locale.ROOT);
+            if (value.equals("on") || value.equals("true")
+                    || value.equals("enable") || value.equals("enabled")) {
+                enabled = true;
+            } else if (value.equals("off") || value.equals("false")
+                    || value.equals("disable") || value.equals("disabled")) {
+                enabled = false;
+            } else {
+                messages.send(sender, "command.particles.usage");
+                return;
+            }
+            visualizer.setPreference(player, enabled);
+        }
+
+        messages.send(sender, enabled
+                ? "command.particles.enabled"
+                : "command.particles.disabled");
+    }
+
     private @NotNull String formatRegions(@NotNull GroupLimit limit, @NotNull MessageService messages) {
         return limit.regionsUnlimited()
                 ? messages.constant("unlimited", "∞")
@@ -176,8 +220,21 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission(PERMISSION_RELOAD)) {
                 options.add("reload");
             }
+            if (sender.hasPermission(SelectionVisualizer.PERMISSION)) {
+                options.add("particles");
+            }
             options.add("version");
             return filter(options, args[0]);
+        }
+
+        if (args.length == 2 && (args[0].equalsIgnoreCase("particles")
+                || args[0].equalsIgnoreCase("particle")
+                || args[0].equalsIgnoreCase("visualizer")
+                || args[0].equalsIgnoreCase("viz"))) {
+            if (!sender.hasPermission(SelectionVisualizer.PERMISSION)) {
+                return List.of();
+            }
+            return filter(List.of("on", "off"), args[1]);
         }
 
         if (args.length == 2 && (args[0].equalsIgnoreCase("info")
