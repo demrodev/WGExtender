@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Команда /wgextender.
@@ -31,6 +32,8 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
     private static final String PERMISSION_USE = "wgextender.use";
     private static final String PERMISSION_RELOAD = "wgextender.admin.reload";
     private static final String PERMISSION_OTHERS = "wgextender.admin.info.others";
+    private static final String PERMISSION_LANGUAGE = "wgextender.language";
+    private static final String PERMISSION_LIMITS = "wgextender.admin.limits";
 
     private final WGExtender plugin;
 
@@ -54,9 +57,11 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "help", "?" -> sendHelp(sender, messages);
             case "reload" -> reload(sender, bootstrap);
-            case "info", "limits" -> info(sender, bootstrap, args);
+            case "info" -> info(sender, bootstrap, args);
+            case "limits", "gui" -> limits(sender, bootstrap);
             case "particles", "particle", "visualizer", "viz" ->
                     particles(sender, bootstrap, args);
+            case "language", "lang" -> language(sender, bootstrap, args);
             case "version" -> messages.send(sender, "command.version",
                     "version", plugin.getPluginMeta().getVersion());
             default -> messages.send(sender, "command.usage");
@@ -115,10 +120,11 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        GroupLimit limit = bootstrap.getLimitResolver().resolve(target);
+        GroupLimit limit = bootstrap.getLimitResolver().resolve(target, target.getWorld());
         RegionUsage usage = bootstrap.getUsageService().usage(target);
 
         messages.send(sender, "command.info.header");
+        messages.send(sender, "command.info.world", "world", target.getWorld().getName());
         messages.send(sender, "command.info.player",
                 "player", target.getName(),
                 "group", limit.getGroup(),
@@ -126,23 +132,24 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
                 "groups", String.join(", ", bootstrap.getLimitResolver().groupNames(target)));
         messages.send(sender, "command.info.regions",
                 "current", usage.regions(),
-                "max", formatRegions(limit, messages));
+                "max", formatRegions(sender, limit, messages));
         messages.send(sender, "command.info.volume",
                 "current", usage.totalVolume(),
-                "max_region", formatVolume(limit.getMaxRegionVolume(), messages),
-                "max_total", formatVolume(limit.getMaxTotalVolume(), messages));
+                "max_region", formatVolume(sender, limit.getMaxRegionVolume(), messages),
+                "max_total", formatVolume(sender, limit.getMaxTotalVolume(), messages));
         messages.send(sender, "command.info.total",
-                "max_total", formatVolume(limit.getMaxTotalVolume(), messages));
+                "max_total", formatVolume(sender, limit.getMaxTotalVolume(), messages));
 
         FlagPolicy flags = limit.getFlags();
-        messages.send(sender, "command.info.flags-allowed", "flags", formatAllowedFlags(flags, messages));
-        messages.send(sender, "command.info.flags-denied", "flags", formatDeniedFlags(flags, messages));
+        messages.send(sender, "command.info.flags-allowed", "flags",
+                formatAllowedFlags(sender, flags, messages));
+        messages.send(sender, "command.info.flags-denied", "flags",
+                formatDeniedFlags(sender, flags, messages));
     }
 
     private void particles(@NotNull CommandSender sender,
                            @NotNull WGExtenderBootstrap bootstrap,
-                           @NotNull String[] args) {
-        MessageService messages = bootstrap.getMessages();
+                           @NotNull String[] args) {        MessageService messages = bootstrap.getMessages();
         if (!(sender instanceof Player player)) {
             messages.send(sender, "command.players-only");
             return;
@@ -180,30 +187,99 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
                 : "command.particles.disabled");
     }
 
-    private @NotNull String formatRegions(@NotNull GroupLimit limit, @NotNull MessageService messages) {
+    private void limits(@NotNull CommandSender sender,
+                        @NotNull WGExtenderBootstrap bootstrap) {
+        if (!(sender instanceof Player player)) {
+            bootstrap.getMessages().send(sender, "command.players-only");
+            return;
+        }
+        if (!player.hasPermission(PERMISSION_LIMITS)) {
+            bootstrap.getMessages().send(player, "no-permission");
+            return;
+        }
+        bootstrap.getLimitsGui().openMain(player);
+    }
+
+    private void language(@NotNull CommandSender sender,
+                          @NotNull WGExtenderBootstrap bootstrap,
+                          @NotNull String[] args) {
+        MessageService messages = bootstrap.getMessages();
+        if (!(sender instanceof Player player)) {
+            messages.send(sender, "command.players-only");
+            return;
+        }
+        if (!player.hasPermission(PERMISSION_LANGUAGE)) {
+            messages.send(player, "no-permission");
+            return;
+        }
+        if (!bootstrap.getConfig().isAllowPlayerLanguageChange()) {
+            messages.send(player, "command.language.disabled");
+            return;
+        }
+
+        String available = String.join(", ", new TreeSet<>(messages.availableLanguages()));
+        if (args.length == 1) {
+            messages.send(player, "command.language.current",
+                    "language", messages.playerLanguage(player),
+                    "available", available);
+            return;
+        }
+        if (args.length > 2) {
+            messages.send(player, "command.language.usage");
+            return;
+        }
+
+        String requested = args[1].toLowerCase(Locale.ROOT);
+        if (!messages.supportsLanguage(requested)) {
+            messages.send(player, "command.language.unknown",
+                    "language", requested,
+                    "available", available);
+            return;
+        }
+
+        messages.setPlayerLanguage(player, requested);
+        if (requested.equals("auto")) {
+            messages.send(player, "command.language.auto");
+        } else {
+            messages.send(player, "command.language.set",
+                    "language", requested);
+        }
+    }
+
+    private @NotNull String formatRegions(@NotNull CommandSender sender,
+                                          @NotNull GroupLimit limit,
+                                          @NotNull MessageService messages) {
         return limit.regionsUnlimited()
-                ? messages.constant("unlimited", "∞")
+                ? messages.constant(sender, "unlimited", "unlimited")
                 : String.valueOf(limit.getMaxRegions());
     }
 
-    private @NotNull String formatVolume(long value, @NotNull MessageService messages) {
-        return value < 0 ? messages.constant("unlimited", "∞") : String.valueOf(value);
+    private @NotNull String formatVolume(@NotNull CommandSender sender,
+                                         long value,
+                                         @NotNull MessageService messages) {
+        return value < 0
+                ? messages.constant(sender, "unlimited", "unlimited")
+                : String.valueOf(value);
     }
 
-    private @NotNull String formatAllowedFlags(@NotNull FlagPolicy policy, @NotNull MessageService messages) {
+    private @NotNull String formatAllowedFlags(@NotNull CommandSender sender,
+                                               @NotNull FlagPolicy policy,
+                                               @NotNull MessageService messages) {
         Set<String> allowed = policy.getAllowed();
         if (policy.isAllowedAll() || allowed.isEmpty() || allowed.contains("*")) {
-            return messages.constant("all", "все");
+            return messages.constant(sender, "all", "all");
         }
         List<String> sorted = new ArrayList<>(allowed);
         Collections.sort(sorted);
         return String.join(", ", sorted);
     }
 
-    private @NotNull String formatDeniedFlags(@NotNull FlagPolicy policy, @NotNull MessageService messages) {
+    private @NotNull String formatDeniedFlags(@NotNull CommandSender sender,
+                                              @NotNull FlagPolicy policy,
+                                              @NotNull MessageService messages) {
         Set<String> denied = policy.getDenied();
         if (denied.isEmpty()) {
-            return messages.constant("none", "нет");
+            return messages.constant(sender, "none", "none");
         }
         List<String> sorted = new ArrayList<>(denied);
         Collections.sort(sorted);
@@ -223,8 +299,24 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission(SelectionVisualizer.PERMISSION)) {
                 options.add("particles");
             }
+            if (sender.hasPermission(PERMISSION_LANGUAGE)) {
+                options.add("language");
+            }
+            if (sender.hasPermission(PERMISSION_LIMITS)) {
+                options.add("limits");
+            }
             options.add("version");
             return filter(options, args[0]);
+        }
+
+        if (args.length == 2 && (args[0].equalsIgnoreCase("language")
+                || args[0].equalsIgnoreCase("lang"))) {
+            if (!sender.hasPermission(PERMISSION_LANGUAGE)) {
+                return List.of();
+            }
+            List<String> options = new ArrayList<>(plugin.bootstrap().getMessages().availableLanguages());
+            options.add("auto");
+            return filter(options, args[1]);
         }
 
         if (args.length == 2 && (args[0].equalsIgnoreCase("particles")
@@ -237,8 +329,7 @@ public final class WGExtenderCommand implements CommandExecutor, TabCompleter {
             return filter(List.of("on", "off"), args[1]);
         }
 
-        if (args.length == 2 && (args[0].equalsIgnoreCase("info")
-                || args[0].equalsIgnoreCase("limits"))) {
+        if (args.length == 2 && args[0].equalsIgnoreCase("info")) {
             if (!sender.hasPermission(PERMISSION_OTHERS) && sender instanceof Player) {
                 return List.of();
             }

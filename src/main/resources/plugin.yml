@@ -5,7 +5,7 @@ api-version: '1.21'
 load: POSTWORLD
 author: demrodev
 website: https://demro.space
-description: 'WorldGuard addon: LuckPerms region limits and FAWE-compatible selection particles.'
+description: 'WorldGuard addon: LuckPerms limits, full GUI, localization and FAWE-compatible particles.'
 depend:
   - WorldGuard
   - WorldEdit
@@ -18,7 +18,7 @@ libraries:
 commands:
   wgextender:
     description: Управление WGExtender
-    usage: /wgextender <help|reload|info|particles>
+    usage: /wgextender <help|reload|info|particles|language|limits>
     aliases: [ wge, wgext ]
 
 permissions:
@@ -32,6 +32,7 @@ permissions:
       wgextender.admin.reload: true
       wgextender.admin.info: true
       wgextender.admin.info.others: true
+      wgextender.admin.limits: true
   wgextender.admin.reload:
     description: Перезагрузка WGExtender
     default: op
@@ -40,6 +41,9 @@ permissions:
     default: op
   wgextender.admin.info.others:
     description: Просмотр лимитов других игроков
+    default: op
+  wgextender.admin.limits:
+    description: Настройка лимитов через GUI
     default: op
   wgextender.bypass:
     description: Полный обход всех ограничений WGExtender
@@ -59,4 +63,7 @@ permissions:
     default: false
   wgextender.selection.visualize:
     description: Показывать контур выделения частицами и использовать /wgextender particles
+    default: true
+  wgextender.language:
+    description: Менять собственный язык сообщений
     default: true

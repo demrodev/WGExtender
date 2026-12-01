@@ -88,7 +88,7 @@ public final class RegionCommandGuard {
 
         String regionId = arguments.get(0);
         World world = player.getWorld();
-        GroupLimit limit = limits.resolve(player);
+        GroupLimit limit = limits.resolve(player, world);
 
         Long selectedVolume = null;
         if (volumeCheck) {
@@ -146,7 +146,7 @@ public final class RegionCommandGuard {
             }
         }
 
-        GroupLimit limit = limits.resolve(player);
+        GroupLimit limit = limits.resolve(player, world);
         RegionUsage current = usage.usage(player.getUniqueId(), player.getName(), world);
         return checkNewRegion(player, world, regionId,
                 selectedVolume == null ? 0L : selectedVolume,
@@ -196,7 +196,7 @@ public final class RegionCommandGuard {
             return false;
         }
 
-        GroupLimit limit = limits.resolve(player);
+        GroupLimit limit = limits.resolve(player, world);
         RegionUsage current = usage.usage(player.getUniqueId(), player.getName(), world);
         return checkNewRegion(player, world, regionId, selectedVolume, current, limit,
                 existing, owner, false, true);
@@ -239,7 +239,7 @@ public final class RegionCommandGuard {
             return true;
         }
 
-        GroupLimit limit = limits.resolve(player);
+        GroupLimit limit = limits.resolve(player, world);
         String canonicalName = flag.getName();
         if (limit.getFlags().allows(canonicalName)) {
             return true;

@@ -5,6 +5,8 @@ import lombok.Getter;
 import me.demro.wgextender.command.WGExtenderCommand;
 import me.demro.wgextender.config.ConfigManager;
 import me.demro.wgextender.config.MessageService;
+import me.demro.wgextender.gui.ChatInputService;
+import me.demro.wgextender.gui.LimitsGui;
 import me.demro.wgextender.limit.LuckPermsLimitResolver;
 import me.demro.wgextender.listener.RegionCommandGuard;
 import me.demro.wgextender.listener.RegionCommandListener;
@@ -33,6 +35,8 @@ public final class WGExtenderBootstrap {
     private RegionCommandGuard commandGuard;
     private RegionCommandListener commandListener;
     private SelectionVisualizer selectionVisualizer;
+    private ChatInputService chatInputService;
+    private LimitsGui limitsGui;
 
     public WGExtenderBootstrap(@NotNull WGExtender plugin) {
         this.plugin = plugin;
@@ -44,7 +48,7 @@ public final class WGExtenderBootstrap {
         this.config = new ConfigManager(plugin);
         config.load();
 
-        this.messages = new MessageService(plugin);
+        this.messages = new MessageService(plugin, config);
         messages.load();
 
         this.limitResolver = new LuckPermsLimitResolver(plugin, config);
@@ -54,9 +58,13 @@ public final class WGExtenderBootstrap {
                 limitResolver, usageService, selectionService);
         this.commandListener = new RegionCommandListener(plugin, commandGuard, messages);
         this.selectionVisualizer = new SelectionVisualizer(plugin, config, selectionService);
+        this.chatInputService = new ChatInputService(plugin, messages);
+        this.limitsGui = new LimitsGui(plugin, config, messages, chatInputService);
 
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(commandListener, plugin);
+        pluginManager.registerEvents(chatInputService, plugin);
+        pluginManager.registerEvents(limitsGui, plugin);
 
         registerCommand();
         selectionVisualizer.start();
@@ -69,6 +77,9 @@ public final class WGExtenderBootstrap {
     public void stop() {
         if (selectionVisualizer != null) {
             selectionVisualizer.stop();
+        }
+        if (chatInputService != null) {
+            chatInputService.clear();
         }
         plugin.getLogger().info("WGExtender выключен.");
     }

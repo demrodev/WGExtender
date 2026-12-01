@@ -1,9 +1,9 @@
-# WGExtender - WorldGuard limits by LuckPerms groups.
+# WGExtender - settings and localization.
 # Copyright (C) 2026 demrodev
 # Licensed under the GNU General Public License v3.0. See LICENSE.
 #
-# All volume values are block counts:
-# (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1)
+# Limit definitions are stored in limits.yml.
+# Volumes are block counts: (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1).
 # -1 means unlimited, 0 means disabled.
 
 settings:
@@ -22,11 +22,28 @@ settings:
   enforce-redefine: true
 
   # Allow removing a flag that is currently forbidden for the player's group.
-  # This lets players clean up flags after a group change.
   allow-flag-unset: true
+
+  # Context-aware LuckPerms meta values can override group/world limits:
+  #   wgextender.limit.max-regions
+  #   wgextender.limit.max-region-volume
+  #   wgextender.limit.max-total-volume
+  #   wgextender.limit.flags.allow
+  #   wgextender.limit.flags.deny
+  use-luckperms-meta: true
 
   # Print verbose limit decisions to the server console.
   debug: false
+
+localization:
+  # Language used by the console and by players without a matching locale.
+  default-language: en
+
+  # Use the player's Minecraft client locale when no personal language is set.
+  auto-detect-player-locale: true
+
+  # Allow players to change their own language with /wgextender language.
+  allow-player-language-change: true
 
 # Particle outline of the player's current WorldEdit selection.
 # Works with WorldEdit and FastAsyncWorldEdit (FAWE).
@@ -50,41 +67,3 @@ selection-visualizer:
   # DUST particle color and size.
   dust-color: "#00E5FF"
   dust-size: 1.0
-
-# Group limits. The key is a LuckPerms group name (case-insensitive).
-# If a player inherits multiple groups, group-selection controls which one wins.
-limits:
-  default:
-    max-regions: 2
-    max-region-volume: 10000
-    max-total-volume: 20000
-    flags:
-      # An empty allow list permits all flags except those listed in deny.
-      # "*" in allow permits every flag.
-      allow:
-        - pvp
-        - use
-        - chest-access
-        - greeting
-        - farewell
-      deny:
-        - tnt
-        - creeper-explosion
-        - other-explosion
-
-  vip:
-    max-regions: 5
-    max-region-volume: 50000
-    max-total-volume: 150000
-    flags:
-      allow:
-        - "*"
-      deny: [ ]
-
-  premium:
-    max-regions: -1
-    max-region-volume: -1
-    max-total-volume: -1
-    flags:
-      allow: [ ]
-      deny: [ ]

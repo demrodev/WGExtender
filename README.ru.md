@@ -1,28 +1,23 @@
 # WGExtender
 
 > English documentation: [`README.md`](README.md).
-> Стандартные конфиги теперь на английском; русские шаблоны находятся в
-> [`docs/ru`](docs/ru). Проект распространяется по лицензии GNU GPL v3.0.
 
-Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms
-и визуализация выделения частицами. Совместимо с **FastAsyncWorldEdit**.
+Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms,
+лимиты по мирам и контекстам LuckPerms, полный GUI-редактор лимитов, локализация и
+контур выделения частицами. Совместимо с **FastAsyncWorldEdit**.
 
 ## Возможности
 
-- **Лимит количества приватов** — учитываются регионы, где игрок указан владельцем.
-- **Лимит размера одного привата** — `(maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1)`.
-- **Лимит суммарного объёма** — сумма всех приватов игрока.
-- **Ограничение флагов WorldGuard** — белый/чёрный список флагов для каждой группы. Проверка WGExtender не зависит от стандартных `worldguard.region.flag.*` прав: запрещённый группой флаг нельзя поставить, даже имея права WorldGuard. При этом WGExtender ничего не разрешает в обход WorldGuard — его собственные проверки остаются.
-- **Гибкий выбор группы** — самая приоритетная группа LuckPerms (по весу) или primary-группа.
-- **Контур выделения частицами** — все 12 рёбер кубоида видны со всех сторон.
-  Для больших выделений количество частиц автоматически уменьшается.
-  Работает с WorldEdit и FastAsyncWorldEdit.
-- **Личное переключение частиц** — `/wgextender particles [on|off]`, по умолчанию
-  включено и сохраняется между входами.
-- **HEX, Legacy `&`, MiniMessage и Hover/Click** во всех сообщениях.
-- **Библиотеки из `plugin.yml`** — Paper сам скачивает и подключает `commons-text` (раздел `libraries`).
-- **Bootstrap-класс** — вся инициализация вынесена в `WGExtenderBootstrap`.
-- Java 21, Maven, Lombok, JetBrains Annotations.
+- Лимит количества приватов, объёма одного привата и суммарного объёма.
+- Ограничения флагов WorldGuard по группам с поддержкой `allow`, `deny` и glob-шаблонов.
+- Переопределения лимитов для отдельных миров.
+- Контекстные meta-значения LuckPerms: мир, сервер и любые другие контексты.
+- Полноценный GUI `/wgextender limits`: группы, миры, числовые лимиты и флаги.
+- Локализация `lang/en.yml`, `lang/ru.yml`, автоопределение языка клиента и личная команда смены языка.
+- Контур кубоида частицами со всех сторон; работает с WorldEdit и FAWE.
+- Личное включение/выключение частиц командой `/wgextender particles [on|off]`.
+- HEX, Legacy `&`, MiniMessage, Hover/Click во всех сообщениях.
+- Java 21, Maven, Lombok, JetBrains Annotations, GNU GPL v3.0.
 
 ## Требования
 
@@ -30,13 +25,12 @@
 |---|---|
 | Paper | 1.21.11 |
 | Java | 21 |
-| WorldGuard | 7.0.17 (последняя ветка для 1.21.11) |
+| WorldGuard | 7.0.17 |
 | WorldEdit | 7.3.18 |
 | FastAsyncWorldEdit | 2.16.3 (опционально, заменяет WorldEdit) |
 | LuckPerms | 5.x |
 
-WorldGuard и LuckPerms обязательны (`depend` в `plugin.yml`).
-FAWE предоставляет WorldEdit API, поэтому работает как замена WorldEdit.
+WorldGuard и LuckPerms обязательны. FAWE предоставляет WorldEdit API и также поддерживается.
 
 ## Сборка
 
@@ -44,30 +38,27 @@ FAWE предоставляет WorldEdit API, поэтому работает �
 mvn clean package
 ```
 
-Готовый файл: `target/WGExtender-1.1.1.jar`.
-Maven-зависимости WorldGuard/WorldEdit/LuckPerms не шейдятся — они берутся с сервера. `commons-text` подключается Paper из `libraries`.
+Готовый файл: `target/WGExtender-1.2.0.jar`.
 
-## Конфигурация
+## Установка
 
-`config.yml`:
+1. Установите Paper 1.21.11, WorldGuard, WorldEdit или FAWE, LuckPerms.
+2. Положите `WGExtender-1.2.0.jar` в `plugins`.
+3. Запустите сервер. Появятся:
+   - `config.yml` — настройки и локализация;
+   - `limits.yml` — группы, лимиты и переопределения по мирам;
+   - `lang/en.yml`, `lang/ru.yml` — сообщения.
+4. Настройте лимиты через `/wgextender limits` или вручную в `limits.yml`.
+5. После ручного редактирования файлов выполните `/wgextender reload`.
+
+Старый `messages.yml` больше не используется. Пользовательские переводы нужно перенести
+в `lang/*.yml`.
+
+## Лимиты
+
+Файл `limits.yml`:
 
 ```yaml
-settings:
-  fallback-group: default
-  group-selection: HIGHEST_WEIGHT # HIGHEST_WEIGHT | PRIMARY
-  region-scope: GLOBAL            # GLOBAL | PER_WORLD
-  enforce-redefine: true
-  allow-flag-unset: true
-
-selection-visualizer:
-  enabled: true
-  update-interval-ticks: 10
-  spacing: 1.0
-  max-particles: 512
-  max-selection-distance: 128.0
-  dust-color: "#00E5FF"
-  dust-size: 1.0
-
 limits:
   default:
     max-regions: 2
@@ -76,24 +67,102 @@ limits:
     flags:
       allow: [pvp, use, chest-access]
       deny: [tnt, creeper-explosion]
+
+world-limits:
+  world_nether:
+    default:
+      max-regions: 1
+      max-region-volume: 5000
+      max-total-volume: 10000
 ```
 
-- `-1` — без ограничения, `0` — полностью запрещено.
-- Ключи `limits` — имена групп LuckPerms, регистр не важен.
-- `HIGHEST_WEIGHT`: среди всех групп, которые наследует игрок, выбирается настроенная группа с наибольшим весом LuckPerms. При равенстве предпочтение отдаётся primary-группе.
-- `PRIMARY`: используются лимиты `primary` группы. Если для неё нет секции — `fallback-group`.
-- `region-scope: GLOBAL` считает приваты во всех мирах; `PER_WORLD` — отдельно в мире, где создаётся приват.
-- `flags.allow`: пустой список означает «разрешены все, кроме `deny`». `"*"` разрешает все флаги. `deny` имеет приоритет над `allow`. Поддерживаются glob-шаблоны, например `greet*`.
-- `allow-flag-unset`: разрешает снять флаг, который сейчас запрещён (полезно после смены группы).
-- `selection-visualizer.enabled`: рисовать контур текущего выделения частицами.
-- `update-interval-ticks`: период обновления, `10` тиков = 0,5 секунды.
-- `spacing`: примерное расстояние между частицами; для больших выделений шаг увеличивается.
-- `max-particles`: максимальное количество частиц за обновление.
-- `max-selection-distance`: не рисовать контур, если игрок слишком далеко (`0` — без проверки).
-- `dust-color`, `dust-size`: цвет и размер частиц `DUST`.
-- Право `wgextender.selection.visualize` (по умолчанию `true`) управляет показом контура.
-- Игрок может включить или выключить контур командой `/wgextender particles [on|off]`.
-  Выбор сохраняется в persistent data container игрока; по умолчанию контур включён.
+- `-1` — без ограничения, `0` — запрещено.
+- Ключи групп LuckPerms регистр не важен.
+- В переопределении мира можно указать только часть значений — остальные наследуются.
+- `flags.allow`: пустой список разрешает всё, кроме `deny`; `"*"` разрешает все флаги.
+- `flags.deny` имеет приоритет над `allow`.
+- Поддерживаются glob-шаблоны, например `greet*`.
+
+### Порядок выбора лимитов
+
+1. Группы игрока определяются с учётом контекста LuckPerms.
+2. Берётся базовая группа из `limits.yml`.
+3. Применяется переопределение для текущего мира.
+4. Применяются контекстные meta-значения LuckPerms, если они заданы.
+
+### Контексты и meta LuckPerms
+
+При `settings.use-luckperms-meta: true` поддерживаются:
+
+| Meta-ключ | Значение |
+|---|---|
+| `wgextender.limit.max-regions` | число, `-1` — без лимита |
+| `wgextender.limit.max-region-volume` | число, `-1` — без лимита |
+| `wgextender.limit.max-total-volume` | число, `-1` — без лимита |
+| `wgextender.limit.flags.allow` | флаги через запятую или `*` |
+| `wgextender.limit.flags.deny` | флаги через запятую или `*` |
+
+Примеры:
+
+```text
+/lp user Steve meta set wgextender.limit.max-regions 5
+/lp user Steve meta set wgextender.limit.max-regions 10 world=world_nether
+/lp group vip meta set wgextender.limit.max-total-volume 250000 server=survival
+/lp group vip meta set wgextender.limit.flags.allow "pvp,use,greeting"
+```
+
+Meta и наследование групп используют контекст LuckPerms игрока.
+
+## Конфигурация
+
+```yaml
+settings:
+  fallback-group: default
+  group-selection: HIGHEST_WEIGHT # HIGHEST_WEIGHT | PRIMARY
+  region-scope: GLOBAL            # GLOBAL | PER_WORLD
+  enforce-redefine: true
+  allow-flag-unset: true
+  use-luckperms-meta: true
+
+localization:
+  default-language: en
+  auto-detect-player-locale: true
+  allow-player-language-change: true
+
+selection-visualizer:
+  enabled: true
+  update-interval-ticks: 10
+  max-particles: 512
+  max-selection-distance: 128.0
+  dust-color: "#00E5FF"
+  dust-size: 1.0
+```
+
+- `HIGHEST_WEIGHT` — самая приоритетная наследуемая группа LuckPerms.
+- `PRIMARY` — основная группа игрока.
+- `GLOBAL` — считать приваты по всем мирам; `PER_WORLD` — отдельно по мирам.
+- `default-language` — язык консоли и игроков без подходящей локали.
+- `auto-detect-player-locale` — использовать язык клиента Minecraft.
+- `selection-visualizer` — настройки контура частицами.
+
+## GUI лимитов
+
+Команда `/wgextender limits` открывает редактор `limits.yml`:
+
+- список групп и переход к базовым лимитам;
+- изменение максимального количества приватов, объёма привата и суммарного объёма:
+  - ЛКМ — `+шаг`, ПКМ — `-шаг`;
+  - Shift — `x10`;
+  - Q (drop) — ввод точного значения в чат;
+- редактор флагов WorldGuard с пагинацией:
+  - зелёный — разрешён, красный — запрещён;
+  - клик переключает;
+  - кнопки «разрешить все» и «запретить все»;
+- создание и удаление групп с подтверждением;
+- переопределения по мирам: создание, редактирование и удаление;
+- все изменения сразу сохраняются в `limits.yml` и применяются без рестарта.
+
+Право: `wgextender.admin.limits` (`default: op`).
 
 ## Команды и права
 
@@ -102,81 +171,55 @@ limits:
 | `/wgextender help` (`/wge`, `/wgext`) | Справка |
 | `/wgextender info [игрок]` | Лимиты и текущее использование |
 | `/wgextender particles [on\|off]` | Включить/выключить контур выделения |
-| `/wgextender reload` | Перезагрузка конфигурации |
+| `/wgextender language [auto\|en\|ru]` | Сменить язык сообщений |
+| `/wgextender limits` (`/wgextender gui`) | GUI настройки лимитов |
+| `/wgextender reload` | Перезагрузка конфигов и сообщений |
 
 | Право | По умолчанию |
 |---|---|
 | `wgextender.use` | `true` |
+| `wgextender.language` | `true` |
+| `wgextender.selection.visualize` | `true` |
 | `wgextender.admin.reload` | `op` |
 | `wgextender.admin.info.others` | `op` |
+| `wgextender.admin.limits` | `op` |
 | `wgextender.bypass` | `false` |
 | `wgextender.bypass.regions` | `false` |
 | `wgextender.bypass.volume` | `false` |
 | `wgextender.bypass.flags` | `false` |
-| `wgextender.selection.visualize` | `true` |
 
-Игрок может смотреть свои лимиты без административных прав. Право
-`wgextender.selection.visualize` также открывает доступ к личной команде
-`/wgextender particles [on|off]`. Права WorldGuard на `/rg claim`, `/rg define`,
-`/rg flag` продолжают действовать как обычно — WGExtender только добавляет
-ограничения сверху.
+## Локализация
 
-## Сообщения
+Все сообщения находятся в `plugins/WGExtender/lang/*.yml`. По умолчанию поставляются
+`en.yml` и `ru.yml`. Недостающие ключи берутся из языка по умолчанию.
 
-`messages.yml` поддерживает одновременно:
+- `/wgextender language auto` — автоопределение по клиенту.
+- `/wgextender language en|ru` — личный язык, сохраняется в PDC игрока.
+- Новые языковые файлы можно добавлять в `lang/` — они загрузятся автоматически.
 
-```yaml
-prefix: "&#00E5FF&lWGExtender &8» "
-line: "&7Цвет &f#FFFFFF &7и <gradient:#00E5FF:#7A5CFF>MiniMessage</gradient>"
-hover: "<hover:show_text:'&7Подсказка'>Наведи на меня</hover>"
-```
+Русские шаблоны конфигов:
 
-- HEX: `&#RRGGBB` и `&x&R&R&G&G&B&B`;
-- Legacy: `&0`…`&f`, `&l`, `&r` и т.д.;
-- MiniMessage: `<red>`, `<gradient:...>`, `<bold>`, `<newline>`;
-- Hover: стандартный MiniMessage `<hover:show_text:'...'>...</hover>`;
-- Click также работает, например `<click:suggest_command:'/wgextender help'>`.
+- [`docs/ru/config.yml`](docs/ru/config.yml)
+- [`docs/ru/limits.yml`](docs/ru/limits.yml)
 
 ## Как это работает
 
-WorldGuard 7 не предоставляет событий создания/изменения региона, поэтому WGExtender проверяет команды игрока до их выполнения:
+WorldGuard 7 не предоставляет событий создания/изменения региона, поэтому проверяются
+команды `/rg claim`, `/rg define`, `/rg redefine` и `/rg flag` до их выполнения.
+Для claim/define проверяются количество, объём региона и суммарный объём; для redefine —
+новый объём; для flag — политика группы.
 
-- `/rg claim <id>`;
-- `/rg define|def|d|create`;
-- `/rg redefine|update|move`;
-- `/rg flag|f`.
+Контур выделения рисуется отдельной задачей через стандартный WorldEdit API, поэтому
+клики топориком, `//pos1`, `//pos2` и FAWE работают автоматически.
 
-Для `claim`/`define` проверяются лимит количества, размер нового региона и суммарный объём. Для `redefine` — новый размер и суммарный объём. Для `flag` — политика флагов группы.
+### Ограничения
 
-Контур выделения строится через стандартный WorldEdit API и обновляется отдельной
-задачей каждые полсекунды. Поэтому изменения через `//pos1`, `//pos2` и клики
-деревянным топориком автоматически отображаются и в WorldEdit, и в FAWE.
+- Прямые изменения регионов через WorldGuard API из других плагинов не перехватываются.
+- Команды `/execute as ... run rg ...` не проходят через `PlayerCommandPreprocessEvent`.
+- WGExtender не выдаёт права WorldGuard, а только добавляет ограничения.
+- При внутренней ошибке проверка команды закрывается безопасно (fail-closed).
 
-### Ограничения подхода
+## Лицензия
 
-- Команды, создающие регионы напрямую через WorldGuard API из других плагинов, не перехватываются.
-- Команды от консоли и административные обходы (`/execute as ... run rg ...`) не проходят через `PlayerCommandPreprocessEvent`.
-- Запреты WGExtender не отменяют стандартные permission-проверки WorldGuard — для работы `/rg` права WorldGuard всё равно нужны.
-- При ошибке проверки команда отменяется (fail-closed), а игрок получает сообщение.
-
-## Структура
-
-```
-me.demro.wgextender
-├── WGExtender.java               — JavaPlugin
-├── WGExtenderBootstrap.java      — инициализация, reload, регистрация
-├── command/WGExtenderCommand.java
-├── config/ConfigManager.java
-├── config/MessageService.java
-├── limit/GroupLimit.java
-├── limit/FlagPolicy.java
-├── limit/LuckPermsLimitResolver.java
-├── listener/RegionCommandListener.java
-├── listener/RegionCommandGuard.java
-├── listener/RegionCommandParser.java
-├── region/RegionUsageService.java
-├── region/RegionSelectionService.java
-├── visual/SelectionOutlineBuilder.java
-├── visual/SelectionVisualizer.java
-└── util/TextUtil.java
-```
+Copyright (C) 2026 demrodev. Проект распространяется по **GNU General Public License v3.0**.
+Полный текст: [`LICENSE`](LICENSE).

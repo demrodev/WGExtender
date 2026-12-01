@@ -1,0 +1,52 @@
+# WGExtender — русский шаблон limits.yml.
+# Английская версия по умолчанию: src/main/resources/limits.yml
+# Лицензия: GNU GPL v3.0, см. LICENSE.
+#
+# Файл редактируется через /wgextender limits, но его можно менять и вручную.
+# Объём считается в блоках. -1 — без ограничения, 0 — запрещено.
+# "*" в flags.allow разрешает все флаги.
+# Ключ — имя группы LuckPerms (регистр не важен).
+
+limits:
+  default:
+    max-regions: 2
+    max-region-volume: 10000
+    max-total-volume: 20000
+    flags:
+      allow:
+        - pvp
+        - use
+        - chest-access
+        - greeting
+        - farewell
+      deny:
+        - tnt
+        - creeper-explosion
+        - other-explosion
+
+  vip:
+    max-regions: 5
+    max-region-volume: 50000
+    max-total-volume: 150000
+    flags:
+      allow:
+        - "*"
+      deny: [ ]
+
+  premium:
+    max-regions: -1
+    max-region-volume: -1
+    max-total-volume: -1
+    flags:
+      allow: [ ]
+      deny: [ ]
+
+# Переопределения по мирам. Неуказанные значения наследуются от базовой группы.
+# Пример:
+# world-limits:
+#   world_nether:
+#     default:
+#       max-regions: 1
+#       max-region-volume: 5000
+#       max-total-volume: 10000
+world-limits: { }

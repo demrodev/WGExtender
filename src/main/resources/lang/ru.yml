@@ -1,0 +1,161 @@
+# WGExtender — русский языковой файл.
+# Copyright (C) 2026 demrodev
+# Лицензия: GNU GPL v3.0, см. LICENSE.
+#
+# Поддерживаются HEX, Legacy &, MiniMessage, Hover и Click.
+# {prefix}, {player}, {max} и другие плейсхолдеры указываются в фигурных скобках.
+
+prefix: "&#00E5FF&lWG&#4DA3FF&lExtender &8» "
+no-permission: "{prefix}&cУ вас недостаточно прав."
+
+command:
+  usage: "{prefix}&7Использование: &f/wgextender <help|reload|info|particles|language|limits>"
+  players-only: "{prefix}&cЭту команду от имени консоли нужно указывать с игроком."
+  player-not-found: "{prefix}&cИгрок &f{player}&c не найден в сети."
+  reload-success: "{prefix}&aКонфигурация перезагружена. Групп: &f{groups}&a."
+  reload-failed: "{prefix}&cНе удалось перезагрузить WGExtender. Подробности в консоли."
+  version: "{prefix}&7Версия WGExtender: &f{version}"
+  help:
+    header: "<dark_gray>──────── <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>────────"
+    lines:
+      - "&7/wgextender help &8— &fэта справка"
+      - "&7/wgextender info [игрок] &8— &fлимиты и текущее использование"
+      - "&7/wgextender particles [on|off] &8— &fвключить/выключить контур выделения"
+      - "&7/wgextender language [auto|en|ru] &8— &fсменить язык"
+      - "&7/wgextender reload &8— &fперезагрузить конфигурацию"
+      - "&7/wgextender limits &8— &fоткрыть GUI настройки лимитов"
+      - "<hover:show_text:'&7Лимиты WorldGuard по группам LuckPerms'><gray>Ограничения: приваты, объём, флаги</gray></hover>"
+  particles:
+    enabled: "{prefix}&aКонтур выделения частицами включён."
+    disabled: "{prefix}&7Контур выделения частицами выключен."
+    usage: "{prefix}&7Использование: &f/wgextender particles [on|off]"
+  language:
+    usage: "{prefix}&7Использование: &f/wgextender language [auto|en|ru]"
+    current: "{prefix}&7Язык: &f{language}&7. Доступны: &f{available}"
+    set: "{prefix}&aЯзык изменён на &f{language}&a."
+    auto: "{prefix}&aВключено автоматическое определение языка."
+    unknown: "{prefix}&cЯзык &f{language}&c не поддерживается. Доступны: &f{available}"
+    disabled: "{prefix}&cСмена языка отключена на этом сервере."
+  info:
+    header: "<dark_gray>──────── <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>────────"
+    world: "{prefix}&7Мир: &f{world}"
+    player: "{prefix}&7Игрок: &f{player} &8| &7Группа: <hover:show_text:'&7Лимиты выбраны по этой группе LuckPerms'>&f{group}</hover>"
+    regions: "{prefix}&7Приваты: &f{current}&8/&f{max}"
+    volume: "{prefix}&7Суммарный объём: &f{current} &8(лимит региона: &f{max_region}&8)"
+    total: "{prefix}&7Лимит суммарного объёма: &f{max_total}"
+    flags-allowed: "{prefix}&7Разрешённые флаги: &f{flags}"
+    flags-denied: "{prefix}&7Запрещённые флаги: &f{flags}"
+
+limits:
+  no-selection: "{prefix}&cСначала выделите область WorldEdit в мире &f{world}&c (например, деревянным топориком)."
+  region-count: "{prefix}&cДостигнут лимит приватов: &f{current}&8/&f{max}&c. Удалите один из своих приватов."
+  region-volume: "{prefix}&cПриват &f{region}&c слишком большой: &f{volume} &cблоков, максимум &f{max}&c."
+  total-volume: "{prefix}&cСуммарный объём ваших приватов превысит лимит: &f{total} &cиз &f{max}&c."
+  flag-denied: "{prefix}&cФлаг &f{flag}&c запрещён для группы &f{group}&c."
+  internal-error: "{prefix}&cВнутренняя ошибка WGExtender. Администратор уже уведомлён."
+
+gui:
+  title:
+    groups: "&8WGExtender &7» &fГруппы &7({page}/{pages})"
+    group: "&8WGExtender &7» &f{group}"
+    world: "&8WGExtender &7» &f{group} &7@ &f{world}"
+    worlds: "&8WGExtender &7» &fМиры: {group}"
+    flags: "&8WGExtender &7» &fФлаги: {group}"
+    flags-world: "&8WGExtender &7» &fФлаги: {group} @ {world}"
+    confirm: "&8WGExtender &7» &fПодтверждение"
+  button:
+    create-group: "&aСоздать группу"
+    close: "&cЗакрыть"
+    back: "&7Назад"
+    previous: "&7Предыдущая страница"
+    next: "&7Следующая страница"
+    world-overrides: "&bПереопределения по мирам"
+    flags: "&eПолитика флагов"
+    delete-group: "&cУдалить группу"
+    delete-override: "&cУдалить переопределение мира"
+    allow-all: "&aРазрешить все флаги"
+    deny-all: "&cЗапретить все флаги"
+    confirm: "&cПодтвердить"
+    cancel: "&7Отмена"
+  item:
+    group: "&b{group}"
+    world: "&b{world}"
+    max-regions: "&bМакс. приватов"
+    max-region-volume: "&bМакс. объём привата"
+    max-total-volume: "&bМакс. суммарный объём"
+    world-state-configured: "&aНастроено"
+    world-state-base: "&7Используются базовые лимиты"
+  lore:
+    group:
+      - "&7Макс. приватов: &f{regions}"
+      - "&7Объём привата: &f{region_volume}"
+      - "&7Суммарный объём: &f{total_volume}"
+      - "&7Переопределений по мирам: &f{worlds}"
+      - ""
+      - "&eЛКМ: &7редактировать базовые лимиты"
+      - "&eПКМ: &7переопределения по мирам"
+    number:
+      - "&7Текущее значение: &f{value}"
+      - "&7Шаг: &f{step}"
+      - "&7Область: &f{scope}"
+      - ""
+      - "&eЛКМ: &a+ &e| &cПКМ: &c-"
+      - "&eShift: &f×10 &e| &eQ: &fточное значение"
+    flags:
+      - "&7Разрешены: &f{allowed}"
+      - "&7Запрещены: &f{denied}"
+      - ""
+      - "&eЛКМ: &7открыть редактор флагов"
+    option:
+      - "&eЛКМ: &7открыть"
+    world-overrides:
+      - "&7Настроенных миров: &f{worlds}"
+      - ""
+      - "&eЛКМ: &7открыть"
+    world:
+      - "&7Состояние: &f{state}"
+      - "&7Переопределение меняет лимиты группы в этом мире."
+      - ""
+      - "&eЛКМ: &7настроить"
+      - "&eПКМ: &7удалить переопределение"
+    flag:
+      - "&7Состояние: &f{status}"
+      - ""
+      - "&eЛКМ: &7переключить"
+    delete-group:
+      - "&7Все переопределения по мирам для этой группы будут удалены."
+      - "&cДействие нельзя отменить."
+    delete-override:
+      - "&7Для этого мира снова будут использоваться базовые лимиты."
+      - "&cДействие нельзя отменить."
+    create-group:
+      - "&7Создаёт новую базовую группу лимитов."
+      - "&7Редактирование: &f/wgextender limits&7."
+  value:
+    regions: "{value}"
+  scope:
+    global: "Глобальные / базовые лимиты"
+  flag:
+    status-allowed: "&aРазрешён"
+    status-denied: "&cЗапрещён"
+  prompt:
+    group-name: "&eВведите имя новой группы LuckPerms в чат или &ccancel&e."
+    max-regions: "&eВведите максимальное количество приватов (&f-1 &e= без лимита) или &ccancel&e."
+    max-region-volume: "&eВведите максимальный объём привата (&f-1 &e= без лимита) или &ccancel&e."
+    max-total-volume: "&eВведите максимальный суммарный объём (&f-1 &e= без лимита) или &ccancel&e."
+  input:
+    cancelled: "{prefix}&7Ввод отменён."
+    invalid-number: "{prefix}&cНекорректное число. Для снятия лимита используйте -1."
+    invalid-group: "{prefix}&cНекорректное имя группы. Используйте 1-32 символа: a-z, 0-9, _ или -."
+    group-exists: "{prefix}&cГруппа &f{group}&c уже существует."
+  error:
+    last-group: "{prefix}&cНельзя удалить последнюю группу лимитов."
+    save: "{prefix}&cНе удалось сохранить limits.yml. Проверьте консоль."
+  confirm:
+    delete-group: "&cУдалить группу &f{group}&c?"
+    delete-override: "&cУдалить переопределение для &f{world}&c?"
+
+constants:
+  unlimited: "∞"
+  all: "все"
+  none: "нет"

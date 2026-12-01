@@ -1,0 +1,165 @@
+# WGExtender - English language file.
+# Copyright (C) 2026 demrodev
+# Licensed under the GNU General Public License v3.0. See LICENSE.
+#
+# Supported formats:
+#   - HEX:         &#00E5FF, &x&0&0&E&5&F&F
+#   - Legacy:      &c, &l, &r
+#   - MiniMessage: <gradient:#00E5FF:#7A5CFF>, <bold>, <newline>
+#   - Hover:       <hover:show_text:'Hover text'>Hover me</hover>
+# Placeholders use curly braces: {prefix}, {player}, {max}, and so on.
+
+prefix: "&#00E5FF&lWG&#4DA3FF&lExtender &8> "
+no-permission: "{prefix}&cYou do not have permission to do that."
+
+command:
+  usage: "{prefix}&7Usage: &f/wgextender <help|reload|info|particles|language|limits>"
+  players-only: "{prefix}&cWhen run from the console, specify a player."
+  player-not-found: "{prefix}&cPlayer &f{player}&c is not online."
+  reload-success: "{prefix}&aConfiguration reloaded. Groups: &f{groups}&a."
+  reload-failed: "{prefix}&cFailed to reload WGExtender. Check the console for details."
+  version: "{prefix}&7WGExtender version: &f{version}"
+  help:
+    header: "<dark_gray>-------- <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>--------"
+    lines:
+      - "&7/wgextender help &8- &fthis help"
+      - "&7/wgextender info [player] &8- &flimits and current usage"
+      - "&7/wgextender particles [on|off] &8- &ftoggle the selection particle outline"
+      - "&7/wgextender language [auto|en|ru] &8- &fchange your language"
+      - "&7/wgextender reload &8- &freload configuration"
+      - "&7/wgextender limits &8- &fopen the limit configuration GUI"
+      - "<hover:show_text:'&7WorldGuard limits by LuckPerms groups'><gray>Limits: regions, volume, flags</gray></hover>"
+  particles:
+    enabled: "{prefix}&aSelection particle outline enabled."
+    disabled: "{prefix}&7Selection particle outline disabled."
+    usage: "{prefix}&7Usage: &f/wgextender particles [on|off]"
+  language:
+    usage: "{prefix}&7Usage: &f/wgextender language [auto|en|ru]"
+    current: "{prefix}&7Language: &f{language}&7. Available: &f{available}"
+    set: "{prefix}&aLanguage set to &f{language}&a."
+    auto: "{prefix}&aLanguage set to automatic detection."
+    unknown: "{prefix}&cUnsupported language &f{language}&c. Available: &f{available}"
+    disabled: "{prefix}&cChanging your own language is disabled on this server."
+  info:
+    header: "<dark_gray>-------- <gradient:#00E5FF:#7A5CFF><bold>WGExtender</bold></gradient> <dark_gray>--------"
+    world: "{prefix}&7World: &f{world}"
+    player: "{prefix}&7Player: &f{player} &8| &7Group: <hover:show_text:'&7Limits are selected by this LuckPerms group'>&f{group}</hover>"
+    regions: "{prefix}&7Regions: &f{current}&8/&f{max}"
+    volume: "{prefix}&7Total volume: &f{current} &8(region limit: &f{max_region}&8)"
+    total: "{prefix}&7Total volume limit: &f{max_total}"
+    flags-allowed: "{prefix}&7Allowed flags: &f{flags}"
+    flags-denied: "{prefix}&7Denied flags: &f{flags}"
+
+limits:
+  no-selection: "{prefix}&cSelect a WorldEdit region in world &f{world}&c first (for example, with the wooden axe)."
+  region-count: "{prefix}&cRegion limit reached: &f{current}&8/&f{max}&c. Delete one of your regions."
+  region-volume: "{prefix}&cRegion &f{region}&c is too large: &f{volume} &cblocks, maximum &f{max}&c."
+  total-volume: "{prefix}&cYour total region volume would exceed the limit: &f{total} &cof &f{max}&c."
+  flag-denied: "{prefix}&cFlag &f{flag}&c is not allowed for group &f{group}&c."
+  internal-error: "{prefix}&cInternal WGExtender error. The administrator has been notified."
+
+gui:
+  title:
+    groups: "&8WGExtender &7» &fGroups &7({page}/{pages})"
+    group: "&8WGExtender &7» &f{group}"
+    world: "&8WGExtender &7» &f{group} &7@ &f{world}"
+    worlds: "&8WGExtender &7» &fWorlds: {group}"
+    flags: "&8WGExtender &7» &fFlags: {group}"
+    flags-world: "&8WGExtender &7» &fFlags: {group} @ {world}"
+    confirm: "&8WGExtender &7» &fConfirm"
+  button:
+    create-group: "&aCreate group"
+    close: "&cClose"
+    back: "&7Back"
+    previous: "&7Previous page"
+    next: "&7Next page"
+    world-overrides: "&bWorld overrides"
+    flags: "&eFlag policy"
+    delete-group: "&cDelete group"
+    delete-override: "&cDelete world override"
+    allow-all: "&aAllow all flags"
+    deny-all: "&cDeny all flags"
+    confirm: "&cConfirm"
+    cancel: "&7Cancel"
+  item:
+    group: "&b{group}"
+    world: "&b{world}"
+    max-regions: "&bMax regions"
+    max-region-volume: "&bMax region volume"
+    max-total-volume: "&bMax total volume"
+    world-state-configured: "&aConfigured"
+    world-state-base: "&7Using base limits"
+  lore:
+    group:
+      - "&7Max regions: &f{regions}"
+      - "&7Region volume: &f{region_volume}"
+      - "&7Total volume: &f{total_volume}"
+      - "&7World overrides: &f{worlds}"
+      - ""
+      - "&eLeft-click: &7edit base limits"
+      - "&eRight-click: &7world overrides"
+    number:
+      - "&7Current: &f{value}"
+      - "&7Step: &f{step}"
+      - "&7Scope: &f{scope}"
+      - ""
+      - "&eLeft-click: &a+ &e| &cRight-click: &c-"
+      - "&eShift: &f×10 &e| &eDrop: &fset exact value"
+    flags:
+      - "&7Allowed: &f{allowed}"
+      - "&7Denied: &f{denied}"
+      - ""
+      - "&eClick: &7open the flag editor"
+    option:
+      - "&eClick: &7open"
+    world-overrides:
+      - "&7Configured worlds: &f{worlds}"
+      - ""
+      - "&eClick: &7open"
+    world:
+      - "&7State: &f{state}"
+      - "&7World overrides let you use different limits in this world."
+      - ""
+      - "&eLeft-click: &7configure"
+      - "&eRight-click: &7delete override"
+    flag:
+      - "&7Status: &f{status}"
+      - ""
+      - "&eClick: &7toggle"
+    delete-group:
+      - "&7All per-world overrides for this group will also be deleted."
+      - "&cThis action cannot be undone."
+    delete-override:
+      - "&7This world will use the base group limits again."
+      - "&cThis action cannot be undone."
+    create-group:
+      - "&7Creates a new base limit group."
+      - "&7Use &f/wgextender limits &7to edit it."
+  value:
+    regions: "{value}"
+  scope:
+    global: "Global / base limits"
+  flag:
+    status-allowed: "&aAllowed"
+    status-denied: "&cDenied"
+  prompt:
+    group-name: "&eType a new LuckPerms group name in chat, or &ccancel&e."
+    max-regions: "&eType the maximum region count (&f-1 &e= unlimited), or &ccancel&e."
+    max-region-volume: "&eType the maximum region volume (&f-1 &e= unlimited), or &ccancel&e."
+    max-total-volume: "&eType the maximum total volume (&f-1 &e= unlimited), or &ccancel&e."
+  input:
+    cancelled: "{prefix}&7Input cancelled."
+    invalid-number: "{prefix}&cInvalid number. Use -1 for unlimited."
+    invalid-group: "{prefix}&cInvalid group name. Use 1-32 characters: a-z, 0-9, _ or -."
+    group-exists: "{prefix}&cGroup &f{group}&c already exists."
+  error:
+    last-group: "{prefix}&cThe last limit group cannot be deleted."
+    save: "{prefix}&cCould not save limits.yml. Check the console."
+  confirm:
+    delete-group: "&cDelete group &f{group}&c?"
+    delete-override: "&cDelete override for &f{world}&c?"
+
+constants:
+  unlimited: "unlimited"
+  all: "all"
+  none: "none"

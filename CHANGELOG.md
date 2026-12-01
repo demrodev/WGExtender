@@ -2,6 +2,26 @@
 
 All notable changes to WGExtender are documented in this file.
 
+## [1.2.0] - 2026-12-01
+
+### Added
+
+- Complete limits GUI (`/wgextender limits`) for groups, world overrides, numeric limits
+  and WorldGuard flag policies.
+- Per-world limit overrides in `limits.yml`.
+- Context-aware LuckPerms meta overrides:
+  max regions, region volume, total volume, allowed flags and denied flags.
+- Localization system with `lang/en.yml`, `lang/ru.yml`, automatic client-locale detection
+  and `/wgextender language`.
+- Dedicated `limits.yml` data file, editable through the GUI without losing config comments.
+- Automatic migration of limits from old `config.yml`.
+
+### Changed
+
+- GUI and language settings are documented in `config.yml`.
+- Russian configuration and documentation were updated.
+- Plugin version is now 1.2.0.
+
 ## [1.1.1] - 2026-12-01
 
 ### Added

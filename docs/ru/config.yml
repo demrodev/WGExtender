@@ -2,17 +2,16 @@
 # Английская версия по умолчанию: src/main/resources/config.yml
 # Лицензия: GNU GPL v3.0, см. LICENSE.
 #
-# WGExtender — лимиты WorldGuard по группам LuckPerms.
-#
-# Все значения объёма считаются в блоках: (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1).
-# -1 означает «без ограничения», 0 — «запрещено».
+# Лимиты хранятся в limits.yml.
+# Объём считается в блоках: (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1).
+# -1 — без ограничения, 0 — запрещено.
 
 settings:
-  # Группа, чьи лимиты применяются, если у игрока нет ни одной настроенной группы.
+  # Группа, чьи лимиты применяются, если у игрока нет настроенной группы.
   fallback-group: default
 
   # HIGHEST_WEIGHT — выбрать самую приоритетную группу LuckPerms из всех,
-  #                  которые наследует игрок (учитывается вес группы).
+  #                  которые наследует игрок.
   # PRIMARY       — использовать основную (primary) группу игрока.
   group-selection: HIGHEST_WEIGHT
 
@@ -24,11 +23,28 @@ settings:
   enforce-redefine: true
 
   # Разрешать снятие флага, который сейчас запрещён группе.
-  # Это позволяет игроку убрать старый флаг после смены группы.
   allow-flag-unset: true
+
+  # Контекстные meta-значения LuckPerms могут переопределять лимиты:
+  #   wgextender.limit.max-regions
+  #   wgextender.limit.max-region-volume
+  #   wgextender.limit.max-total-volume
+  #   wgextender.limit.flags.allow
+  #   wgextender.limit.flags.deny
+  use-luckperms-meta: true
 
   # Подробные сообщения в консоль о причинах отказа.
   debug: false
+
+localization:
+  # Язык консоли и игроков без подходящей локали.
+  default-language: en
+
+  # Использовать локаль клиента Minecraft, если личный язык не выбран.
+  auto-detect-player-locale: true
+
+  # Разрешить игрокам менять язык командой /wgextender language.
+  allow-player-language-change: true
 
 # Контур текущего выделения WorldEdit частицами.
 # Работает с WorldEdit и FastAsyncWorldEdit (FAWE).
@@ -39,7 +55,6 @@ selection-visualizer:
   update-interval-ticks: 10
 
   # Примерное расстояние между частицами в блоках.
-  # Для очень больших выделений шаг автоматически увеличивается.
   spacing: 1.0
 
   # Максимальное количество частиц за одно обновление.
@@ -52,41 +67,3 @@ selection-visualizer:
   # Цвет и размер частиц DUST.
   dust-color: "#00E5FF"
   dust-size: 1.0
-
-# Лимиты групп. Ключ — имя группы LuckPerms (регистр не важен).
-# Если игрок состоит в нескольких группах, выбор зависит от group-selection.
-limits:
-  default:
-    max-regions: 2
-    max-region-volume: 10000
-    max-total-volume: 20000
-    flags:
-      # Пустой allow = разрешены все флаги, кроме перечисленных в deny.
-      # "*" в allow разрешает все флаги.
-      allow:
-        - pvp
-        - use
-        - chest-access
-        - greeting
-        - farewell
-      deny:
-        - tnt
-        - creeper-explosion
-        - other-explosion
-
-  vip:
-    max-regions: 5
-    max-region-volume: 50000
-    max-total-volume: 150000
-    flags:
-      allow:
-        - "*"
-      deny: [ ]
-
-  premium:
-    max-regions: -1
-    max-region-volume: -1
-    max-total-volume: -1
-    flags:
-      allow: [ ]
-      deny: [ ]
