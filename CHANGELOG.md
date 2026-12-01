@@ -2,6 +2,27 @@
 
 All notable changes to WGExtender are documented in this file.
 
+## [1.3.0] - 2026-12-01
+
+### Added
+
+- Built-in adaptation of the 25 custom flags from WorldGuardExtraFlags by isokissa3.
+- Automatic detection of the original WorldGuardExtraFlags plugin: when installed,
+  WGExtender uses its flags/handlers instead of registering duplicates.
+- Full session handlers, listeners and flag behavior for the included flags:
+  entry/exit commands, teleportation, locations, flight, speed, effects, sounds,
+  chat prefix/suffix, keep-inventory/exp, godmode, glide, frostwalker, nether
+  portals, item durability, WorldEdit and chunk-unload.
+- Flag allow/deny policies and the limits GUI automatically include the extra flags.
+- MIT attribution and license files in `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+
+### Compatibility
+
+- Paper 1.21.11
+- WorldGuard 7.0.17
+- WorldEdit 7.3.18 or FastAsyncWorldEdit 2.16.3
+- LuckPerms 5.x
+
 ## [1.2.0] - 2026-12-01
 
 ### Added

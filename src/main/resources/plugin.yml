@@ -5,11 +5,13 @@ api-version: '1.21'
 load: POSTWORLD
 author: demrodev
 website: https://demro.space
-description: 'WorldGuard addon: LuckPerms limits, full GUI, localization and FAWE-compatible particles.'
+description: 'WorldGuard addon: LuckPerms limits, full GUI, localization, WG Extra Flags and FAWE particles.'
 depend:
   - WorldGuard
   - WorldEdit
   - LuckPerms
+softdepend:
+  - WorldGuardExtraFlags
 
 # Paper downloads these artifacts and injects them into the plugin classloader.
 libraries:

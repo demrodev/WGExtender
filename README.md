@@ -4,8 +4,9 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 A WorldGuard addon for **Paper 1.21.11** with LuckPerms group limits, per-world and
-context-aware limits, a complete in-game limits editor, localization, and a particle
-WorldEdit selection outline. Compatible with **FastAsyncWorldEdit**.
+context-aware limits, a complete in-game limits editor, localization, a particle
+WorldEdit selection outline and built-in **WorldGuard Extra Flags** compatibility.
+Compatible with **FastAsyncWorldEdit**.
 
 ## Features
 
@@ -20,6 +21,11 @@ WorldEdit selection outline. Compatible with **FastAsyncWorldEdit**.
   overrides (world, server, and any other LuckPerms context).
 - **Full limits GUI** — `/wgextender limits` edits groups, world overrides, numeric limits
   and flag policies directly in-game. Changes are saved to `limits.yml`.
+- **WorldGuardExtraFlags-compatible custom flags** — flight, speed, godmode, keep inventory/exp,
+  teleport/join/respawn locations, entry/exit commands, effects, sounds, chat prefix/suffix,
+  frostwalker, nether portals, glide, WorldEdit and chunk-unload flags. Built in when the
+  original plugin is absent; attribution and the MIT license are included in
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - **Localization** — bundled English and Russian files, automatic client-locale detection,
   and a personal `/wgextender language` command.
 - **Particle selection outline** — draws all cuboid edges from every side, with automatic
@@ -38,6 +44,7 @@ WorldEdit selection outline. Compatible with **FastAsyncWorldEdit**.
 | WorldEdit | 7.3.18 |
 | FastAsyncWorldEdit | 2.16.3 (optional, replaces WorldEdit) |
 | LuckPerms | 5.x |
+| WorldGuardExtraFlags | optional; its flags are used when installed |
 
 WorldGuard and LuckPerms are hard dependencies (`depend` in `plugin.yml`).
 WorldGuard requires WorldEdit, or FastAsyncWorldEdit which provides the WorldEdit plugin
@@ -49,7 +56,7 @@ FastAsyncWorldEdit 2.16.3 and LuckPerms 5.5.71.
 ## Installation
 
 1. Install Paper 1.21.11, WorldGuard, WorldEdit or FastAsyncWorldEdit, and LuckPerms.
-2. Put `WGExtender-1.2.0.jar` into the server's `plugins` directory.
+2. Put `WGExtender-1.3.0.jar` into the server's `plugins` directory.
 3. Start the server. Paper will download the required `commons-text` library.
 4. Configure the plugin:
    - `config.yml` — group selection, localization and particle settings.
@@ -64,7 +71,7 @@ FastAsyncWorldEdit 2.16.3 and LuckPerms 5.5.71.
 mvn clean package
 ```
 
-The output jar is `target/WGExtender-1.2.0.jar`.
+The output jar is `target/WGExtender-1.3.0.jar`.
 
 WorldGuard, WorldEdit and LuckPerms are `provided` dependencies and are not shaded.
 `commons-text` is declared in the `libraries` section of `plugin.yml` and is loaded by Paper at runtime.
@@ -215,6 +222,46 @@ player's persistent data container and defaults to enabled.
 
 The GUI requires `wgextender.admin.limits` (`default: op`).
 
+## WorldGuard Extra Flags compatibility
+
+WGExtender includes an adapted implementation of the custom flags from
+**WorldGuardExtraFlags** by **isokissa3** (MIT License), with attribution preserved in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+- If **WorldGuardExtraFlags** is installed, WGExtender loads after it (`softdepend`) and
+  uses its flags/handlers. No duplicate flags or handlers are registered.
+- If WorldGuardExtraFlags is not installed, WGExtender registers the adapted flags and
+  handlers itself.
+- The flags are available in WorldGuard commands and in the WGExtender limits GUI, so
+  per-group allow/deny policies apply to them automatically.
+
+Included flags:
+
+- `teleport-on-entry`, `teleport-on-exit`
+- `command-on-entry`, `command-on-exit`
+- `console-command-on-entry`, `console-command-on-exit`
+- `walk-speed`, `fly-speed`, `fly`
+- `keep-inventory`, `keep-exp`
+- `chat-prefix`, `chat-suffix`
+- `blocked-effects`, `give-effects`
+- `godmode`, `respawn-location`, `join-location`
+- `worldedit`, `frostwalker`, `nether-portals`
+- `play-sounds`, `glide`, `chunk-unload`, `item-durability`
+
+Flag values use the standard WorldGuard syntax. State flags use `allow`/`deny`;
+`keep-inventory` and `keep-exp` are boolean flags (`true`/`false`); `glide` accepts
+`allow`, `deny`, `force`, or `none`. Command flags accept comma-separated commands,
+and `give-effects`/`blocked-effects`/`play-sounds` use the WorldGuardExtraFlags formats.
+
+> **Security note:** `command-on-entry`, `command-on-exit`, `console-command-on-entry`
+> and `console-command-on-exit` execute commands. Restrict these flags to trusted groups
+> with WGExtender's group flag policy and do not grant their WorldGuard flag permission
+> to regular players.
+
+The adapted code is located in `me.demro.wgextender.extraflags`. The original project and
+its MIT license are credited in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and
+[`LICENSES/WorldGuardExtraFlags-MIT.txt`](LICENSES/WorldGuardExtraFlags-MIT.txt).
+
 ## Commands and permissions
 
 | Command | Description |
@@ -330,6 +377,7 @@ me.demro.wgextender
 ├── listener/RegionCommandParser.java
 ├── region/RegionUsageService.java
 ├── region/RegionSelectionService.java
+├── extraflags/ (WGEF-adapted flags, handlers and listeners)
 ├── visual/SelectionOutlineBuilder.java
 ├── visual/SelectionVisualizer.java
 └── util/TextUtil.java
@@ -341,3 +389,6 @@ Copyright (C) 2026 demrodev.
 
 This project is licensed under the **GNU General Public License v3.0**.
 See [`LICENSE`](LICENSE) for the full license text.
+
+Third-party components and their licenses are listed in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

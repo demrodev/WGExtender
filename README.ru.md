@@ -3,8 +3,9 @@
 > English documentation: [`README.md`](README.md).
 
 Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms,
-лимиты по мирам и контекстам LuckPerms, полный GUI-редактор лимитов, локализация и
-контур выделения частицами. Совместимо с **FastAsyncWorldEdit**.
+лимиты по мирам и контекстам LuckPerms, полный GUI-редактор лимитов, локализация,
+контур выделения частицами и встроенная поддержка **WorldGuard Extra Flags**.
+Совместимо с **FastAsyncWorldEdit**.
 
 ## Возможности
 
@@ -16,6 +17,9 @@
 - Локализация `lang/en.yml`, `lang/ru.yml`, автоопределение языка клиента и личная команда смены языка.
 - Контур кубоида частицами со всех сторон; работает с WorldEdit и FAWE.
 - Личное включение/выключение частиц командой `/wgextender particles [on|off]`.
+- **WorldGuard Extra Flags**: 25 кастомных флагов встроены, если оригинальный WGEF не установлен;
+  при его наличии WGExtender использует флаги WGEF. Авторство и MIT-лицензия указаны
+  в [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - HEX, Legacy `&`, MiniMessage, Hover/Click во всех сообщениях.
 - Java 21, Maven, Lombok, JetBrains Annotations, GNU GPL v3.0.
 
@@ -29,6 +33,7 @@
 | WorldEdit | 7.3.18 |
 | FastAsyncWorldEdit | 2.16.3 (опционально, заменяет WorldEdit) |
 | LuckPerms | 5.x |
+| WorldGuardExtraFlags | опционально; при наличии используются его флаги |
 
 WorldGuard и LuckPerms обязательны. FAWE предоставляет WorldEdit API и также поддерживается.
 
@@ -38,12 +43,12 @@ WorldGuard и LuckPerms обязательны. FAWE предоставляет 
 mvn clean package
 ```
 
-Готовый файл: `target/WGExtender-1.2.0.jar`.
+Готовый файл: `target/WGExtender-1.3.0.jar`.
 
 ## Установка
 
 1. Установите Paper 1.21.11, WorldGuard, WorldEdit или FAWE, LuckPerms.
-2. Положите `WGExtender-1.2.0.jar` в `plugins`.
+2. Положите `WGExtender-1.3.0.jar` в `plugins`.
 3. Запустите сервер. Появятся:
    - `config.yml` — настройки и локализация;
    - `limits.yml` — группы, лимиты и переопределения по мирам;
@@ -164,6 +169,43 @@ selection-visualizer:
 
 Право: `wgextender.admin.limits` (`default: op`).
 
+## WorldGuard Extra Flags
+
+WGExtender включает адаптированную реализацию кастомных флагов
+**WorldGuardExtraFlags** автора **isokissa3** (MIT License). Авторство и полный текст
+лицензии находятся в [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) и
+[`LICENSES/WorldGuardExtraFlags-MIT.txt`](LICENSES/WorldGuardExtraFlags-MIT.txt).
+
+- Если **WorldGuardExtraFlags** установлен, WGExtender загружается после него
+  (`softdepend`) и использует его флаги и обработчики, не регистрируя дубликаты.
+- Если WGEF отсутствует, WGExtender сам регистрирует 25 адаптированных флагов.
+- Флаги доступны в WorldGuard и в GUI WGExtender, поэтому групповые allow/deny
+  ограничения работают и для них.
+
+Флаги:
+
+- `teleport-on-entry`, `teleport-on-exit`
+- `command-on-entry`, `command-on-exit`
+- `console-command-on-entry`, `console-command-on-exit`
+- `walk-speed`, `fly-speed`, `fly`
+- `keep-inventory`, `keep-exp`
+- `chat-prefix`, `chat-suffix`
+- `blocked-effects`, `give-effects`
+- `godmode`, `respawn-location`, `join-location`
+- `worldedit`, `frostwalker`, `nether-portals`
+- `play-sounds`, `glide`, `chunk-unload`, `item-durability`
+
+Значения флагов — стандартный синтаксис WorldGuard. State-флаги принимают `allow`/`deny`;
+`keep-inventory` и `keep-exp` — `true`/`false`; `glide` — `allow`, `deny`, `force` или `none`.
+Флаги команд принимают команды через запятую; `give-effects`, `blocked-effects` и
+`play-sounds` используют форматы WorldGuardExtraFlags.
+
+> **Безопасность:** `command-on-entry`, `command-on-exit`, `console-command-on-entry`
+> и `console-command-on-exit` выполняют команды. Разрешайте их только доверенным
+> группам через политику флагов WGExtender.
+
+Адаптированный код находится в `me.demro.wgextender.extraflags`.
+
 ## Команды и права
 
 | Команда | Описание |
@@ -223,3 +265,5 @@ WorldGuard 7 не предоставляет событий создания/и�
 
 Copyright (C) 2026 demrodev. Проект распространяется по **GNU General Public License v3.0**.
 Полный текст: [`LICENSE`](LICENSE).
+
+Сторонние компоненты и их лицензии: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

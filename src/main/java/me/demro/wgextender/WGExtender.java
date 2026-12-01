@@ -1,6 +1,7 @@
 package me.demro.wgextender;
 
 import org.bukkit.plugin.java.JavaPlugin;
+import me.demro.wgextender.extraflags.ExtraFlagsRegistrar;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,10 +12,24 @@ import java.util.logging.Level;
  */
 public final class WGExtender extends JavaPlugin {
 
+    private static WGExtender instance;
     private WGExtenderBootstrap bootstrap;
 
     @Override
+    public void onLoad() {
+        instance = this;
+        try {
+            ExtraFlagsRegistrar.registerAll(this);
+        } catch (Throwable throwable) {
+            getLogger().log(Level.SEVERE,
+                    "WGExtender: failed to register WG Extra Flags-compatible flags. "
+                            + "The extra flags will be unavailable.", throwable);
+        }
+    }
+
+    @Override
     public void onEnable() {
+        instance = this;
         this.bootstrap = new WGExtenderBootstrap(this);
         try {
             bootstrap.start();
@@ -39,6 +54,18 @@ public final class WGExtender extends JavaPlugin {
             }
             bootstrap = null;
         }
+        instance = null;
+    }
+
+    public static @NotNull WGExtender get() {
+        if (instance == null) {
+            throw new IllegalStateException("WGExtender ещё не загружен.");
+        }
+        return instance;
+    }
+
+    public static @Nullable WGExtender getOrNull() {
+        return instance;
     }
 
     public @NotNull WGExtenderBootstrap bootstrap() {

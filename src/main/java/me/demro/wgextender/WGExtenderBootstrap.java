@@ -5,6 +5,8 @@ import lombok.Getter;
 import me.demro.wgextender.command.WGExtenderCommand;
 import me.demro.wgextender.config.ConfigManager;
 import me.demro.wgextender.config.MessageService;
+import me.demro.wgextender.extraflags.ExtraFlagsModule;
+import me.demro.wgextender.extraflags.ExtraFlagsRegistrar;
 import me.demro.wgextender.gui.ChatInputService;
 import me.demro.wgextender.gui.LimitsGui;
 import me.demro.wgextender.limit.LuckPermsLimitResolver;
@@ -37,6 +39,7 @@ public final class WGExtenderBootstrap {
     private SelectionVisualizer selectionVisualizer;
     private ChatInputService chatInputService;
     private LimitsGui limitsGui;
+    private ExtraFlagsModule extraFlagsModule;
 
     public WGExtenderBootstrap(@NotNull WGExtender plugin) {
         this.plugin = plugin;
@@ -61,6 +64,12 @@ public final class WGExtenderBootstrap {
         this.chatInputService = new ChatInputService(plugin, messages);
         this.limitsGui = new LimitsGui(plugin, config, messages, chatInputService);
 
+        if (ExtraFlagsRegistrar.isAvailable()
+                && Bukkit.getPluginManager().getPlugin("WorldGuardExtraFlags") == null) {
+            this.extraFlagsModule = new ExtraFlagsModule(plugin);
+            extraFlagsModule.start();
+        }
+
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(commandListener, plugin);
         pluginManager.registerEvents(chatInputService, plugin);
@@ -80,6 +89,10 @@ public final class WGExtenderBootstrap {
         }
         if (chatInputService != null) {
             chatInputService.clear();
+        }
+        if (extraFlagsModule != null) {
+            extraFlagsModule.stop();
+            extraFlagsModule = null;
         }
         plugin.getLogger().info("WGExtender выключен.");
     }
