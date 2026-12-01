@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="WGExtender" width="720">
+</p>
+
 # WGExtender
 
 [![Build](https://github.com/demrodev/WGExtender/actions/workflows/build.yml/badge.svg)](https://github.com/demrodev/WGExtender/actions/workflows/build.yml)

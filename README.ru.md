@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="WGExtender" width="720">
+</p>
+
 # WGExtender
 
 > English documentation: [`README.md`](README.md).

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">WGExtender icon</title>
+  <desc id="desc">A cyan-to-violet shield containing a dark W, on a deep navy rounded square.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0.05" y1="0" x2="0.95" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.08" r="0.9">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="3"/>
+  <path d="M256 82 L390 136 V258 C390 330 330 390 256 422 C182 390 122 330 122 258 V136 Z"
+        fill="url(#mark)" filter="url(#shadow)"/>
+  <path d="M256 82 L390 136 V258 C390 330 330 390 256 422 C182 390 122 330 122 258 V136 Z"
+        fill="none" stroke="#f8fafc" stroke-opacity="0.18" stroke-width="4"/>
+  <path d="M184 116 L256 88 L328 116" fill="none" stroke="#f8fafc" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 186 L212 318 L256 236 L300 318 L336 186"
+        fill="none" stroke="#0b1424" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
