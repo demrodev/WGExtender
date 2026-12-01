@@ -36,6 +36,14 @@ public final class ConfigManager {
     private boolean allowFlagUnset = true;
     private boolean debug = false;
 
+    private boolean selectionVisualizerEnabled = true;
+    private long selectionVisualizerIntervalTicks = 10L;
+    private double selectionVisualizerSpacing = 1.0D;
+    private int selectionVisualizerMaxParticles = 512;
+    private double selectionVisualizerMaxDistance = 128.0D;
+    private int selectionVisualizerDustColor = 0x00E5FF;
+    private float selectionVisualizerDustSize = 1.0F;
+
     private Map<String, GroupLimit> groups = Map.of();
     private GroupLimit fallbackLimit = GroupLimit.defaults(DEFAULT_GROUP);
 
@@ -54,6 +62,21 @@ public final class ConfigManager {
         this.enforceRedefine = configuration.getBoolean("settings.enforce-redefine", true);
         this.allowFlagUnset = configuration.getBoolean("settings.allow-flag-unset", true);
         this.debug = configuration.getBoolean("settings.debug", false);
+
+        this.selectionVisualizerEnabled = configuration.getBoolean("selection-visualizer.enabled", true);
+        this.selectionVisualizerIntervalTicks = clamp(
+                configuration.getLong("selection-visualizer.update-interval-ticks", 10L), 2L, 200L);
+        this.selectionVisualizerSpacing = clamp(
+                configuration.getDouble("selection-visualizer.spacing", 1.0D), 0.25D, 16.0D);
+        this.selectionVisualizerMaxParticles = (int) clamp(
+                configuration.getInt("selection-visualizer.max-particles", 512), 8, 5000);
+        this.selectionVisualizerMaxDistance = clamp(
+                configuration.getDouble("selection-visualizer.max-selection-distance", 128.0D),
+                0.0D, 1024.0D);
+        this.selectionVisualizerDustColor = parseColor(
+                configuration.getString("selection-visualizer.dust-color", "#00E5FF"));
+        this.selectionVisualizerDustSize = (float) clamp(
+                configuration.getDouble("selection-visualizer.dust-size", 1.0D), 0.1D, 4.0D);
 
         Map<String, GroupLimit> parsed = new TreeMap<>();
         ConfigurationSection limits = configuration.getConfigurationSection("limits");
@@ -149,6 +172,39 @@ public final class ConfigManager {
                 .maxTotalVolume(maxTotalVolume)
                 .flags(new FlagPolicy(allowed, denied))
                 .build();
+    }
+
+    private long clamp(long value, long min, long max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    private int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    private double clamp(double value, double min, double max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    private int parseColor(@Nullable String raw) {
+        if (raw == null || raw.isBlank()) {
+            return 0x00E5FF;
+        }
+
+        String value = raw.trim();
+        if (value.startsWith("#")) {
+            value = value.substring(1);
+        } else if (value.startsWith("0x") || value.startsWith("0X")) {
+            value = value.substring(2);
+        }
+
+        try {
+            return Integer.parseInt(value, 16) & 0xFFFFFF;
+        } catch (NumberFormatException exception) {
+            plugin.getLogger().warning("WGExtender: некорректный selection-visualizer.dust-color '"
+                    + raw + "', используется #00E5FF.");
+            return 0x00E5FF;
+        }
     }
 
     private @NotNull Set<String> readStringSet(@NotNull ConfigurationSection section,

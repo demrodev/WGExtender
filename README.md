@@ -3,7 +3,8 @@
 [![Build](https://github.com/demrodev/WGExtender/actions/workflows/build.yml/badge.svg)](https://github.com/demrodev/WGExtender/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-A WorldGuard addon for **Paper 1.21.11** that applies **LuckPerms group limits** to protected regions.
+A WorldGuard addon for **Paper 1.21.11** that applies **LuckPerms group limits** to protected regions
+and visualizes WorldEdit selections with particles. Compatible with **FastAsyncWorldEdit**.
 
 ## Features
 
@@ -14,6 +15,8 @@ A WorldGuard addon for **Paper 1.21.11** that applies **LuckPerms group limits**
   Restrictions are enforced by WGExtender regardless of the player's standard
   `worldguard.region.flag.*` permissions, while WorldGuard's own protection checks still apply.
 - **Flexible group selection** — highest LuckPerms group weight or primary group.
+- **Particle selection outline** — draws all cuboid edges from every side, with automatic
+  particle thinning for large selections. Works with WorldEdit and FastAsyncWorldEdit.
 - **HEX, legacy `&`, MiniMessage, hover and click** support in every message.
 - **Plugin libraries from `plugin.yml`** — Paper downloads and loads `commons-text` automatically.
 - **Bootstrap class** — startup and reload logic lives in `WGExtenderBootstrap`.
@@ -27,17 +30,21 @@ A WorldGuard addon for **Paper 1.21.11** that applies **LuckPerms group limits**
 | Java | 21 |
 | WorldGuard | 7.0.17 (latest branch for 1.21.11) |
 | WorldEdit | 7.3.18 |
+| FastAsyncWorldEdit | 2.16.3 (optional, replaces WorldEdit) |
 | LuckPerms | 5.x |
 
 WorldGuard and LuckPerms are hard dependencies (`depend` in `plugin.yml`).
-WorldGuard also requires WorldEdit.
+WorldGuard requires WorldEdit, or FastAsyncWorldEdit which provides the WorldEdit plugin
+and API. WGExtender uses only the standard WorldEdit API for selection access, so the
+same code works with both implementations.
 
-Tested with Paper 1.21.11, WorldGuard 7.0.17, WorldEdit 7.3.18 and LuckPerms 5.5.71.
+Tested with Paper 1.21.11, WorldGuard 7.0.17, WorldEdit 7.3.18,
+FastAsyncWorldEdit 2.16.3 and LuckPerms 5.5.71.
 
 ## Installation
 
 1. Install Paper 1.21.11, WorldGuard, WorldEdit and LuckPerms.
-2. Put `WGExtender-1.0.0.jar` into the server's `plugins` directory.
+2. Put `WGExtender-1.1.0.jar` into the server's `plugins` directory.
 3. Start the server. Paper will download the required `commons-text` library.
 4. Edit `plugins/WGExtender/config.yml` and `plugins/WGExtender/messages.yml`.
 5. Apply changes with `/wgextender reload`.
@@ -48,7 +55,7 @@ Tested with Paper 1.21.11, WorldGuard 7.0.17, WorldEdit 7.3.18 and LuckPerms 5.5
 mvn clean package
 ```
 
-The output jar is `target/WGExtender-1.0.0.jar`.
+The output jar is `target/WGExtender-1.1.0.jar`.
 
 WorldGuard, WorldEdit and LuckPerms are `provided` dependencies and are not shaded.
 `commons-text` is declared in the `libraries` section of `plugin.yml` and is loaded by Paper at runtime.
@@ -66,6 +73,15 @@ settings:
   enforce-redefine: true
   allow-flag-unset: true
   debug: false
+
+selection-visualizer:
+  enabled: true
+  update-interval-ticks: 10
+  spacing: 1.0
+  max-particles: 512
+  max-selection-distance: 128.0
+  dust-color: "#00E5FF"
+  dust-size: 1.0
 
 limits:
   default:
@@ -97,6 +113,21 @@ limits:
 - `allow-flag-unset` — allow removing a flag that is currently forbidden. This helps
   players clean up flags after a group change.
 - `debug` — log limit decisions to the server console.
+
+### Selection visualizer
+
+- `enabled` — draw a dust particle outline around the player's current selection.
+- `update-interval-ticks` — refresh interval; `10` ticks is 0.5 seconds.
+- `spacing` — approximate distance between particles. The effective step is increased
+  automatically for selections that would exceed `max-particles`.
+- `max-particles` — hard particle budget per refresh.
+- `max-selection-distance` — skip drawing when the player is farther than this from the
+  selection box. `0` disables the distance check.
+- `dust-color` and `dust-size` — appearance of the `DUST` particles.
+
+The outline draws all 12 edges of the cuboid and is refreshed continuously, so it also
+updates after wand clicks and WorldEdit/FAWE selection commands. Each player must have
+the `wgextender.selection.visualize` permission.
 
 ### Group limits
 
@@ -140,6 +171,7 @@ The Russian README is available at [`README.ru.md`](README.ru.md).
 | `wgextender.bypass.regions` | `false` |
 | `wgextender.bypass.volume` | `false` |
 | `wgextender.bypass.flags` | `false` |
+| `wgextender.selection.visualize` | `true` |
 
 Players can view their own limits without administrative permissions.
 WorldGuard's own permissions for `/rg claim`, `/rg define`, `/rg redefine` and
@@ -181,6 +213,12 @@ and total volume. For redefinitions, it checks the new volume. For flag changes,
 it applies the group's flag policy. Shrinking an oversized existing region is
 allowed so players can recover after a group change.
 
+Selection previews are handled by a separate repeating task. WGExtender reads the
+current selection through the standard `WorldEdit` API, builds the outer cuboid bounds,
+and sends `DUST` particles along all edges. Because the selection is polled, wand clicks,
+`//pos1`/`//pos2` and other selection changes are reflected automatically in both
+WorldEdit and FastAsyncWorldEdit.
+
 ### Limitations
 
 - Regions created directly through the WorldGuard API by other plugins are not intercepted.
@@ -207,6 +245,8 @@ me.demro.wgextender
 ├── listener/RegionCommandParser.java
 ├── region/RegionUsageService.java
 ├── region/RegionSelectionService.java
+├── visual/SelectionOutlineBuilder.java
+├── visual/SelectionVisualizer.java
 └── util/TextUtil.java
 ```
 

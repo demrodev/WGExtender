@@ -5,7 +5,7 @@ api-version: '1.21'
 load: POSTWORLD
 author: demrodev
 website: https://demro.space
-description: 'WorldGuard addon: LuckPerms group limits for region count, volume and flags.'
+description: 'WorldGuard addon: LuckPerms region limits and FAWE-compatible selection particles.'
 depend:
   - WorldGuard
   - WorldEdit
@@ -57,3 +57,6 @@ permissions:
   wgextender.bypass.flags:
     description: Обход ограничений флагов
     default: false
+  wgextender.selection.visualize:
+    description: Показывать контур выделения WorldEdit частицами
+    default: true

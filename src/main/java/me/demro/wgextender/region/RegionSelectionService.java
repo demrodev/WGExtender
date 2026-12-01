@@ -16,18 +16,29 @@ import org.jetbrains.annotations.Nullable;
 public final class RegionSelectionService {
 
     /**
-     * @return объём выделения или {@code null}, если выделение не задано
-     * либо задано в другом мире.
+     * @return выделение или {@code null}, если оно не задано либо задано
+     * в другом мире.
      */
-    public @Nullable Long volume(@NotNull Player player, @NotNull World targetWorld) {
+    public @Nullable Region selection(@NotNull Player player, @NotNull World targetWorld) {
         try {
             LocalSession session = WorldEdit.getInstance()
                     .getSessionManager()
                     .get(BukkitAdapter.adapt(player));
-            Region selection = session.getSelection(BukkitAdapter.adapt(targetWorld));
-            return Math.max(0L, selection.getVolume());
+            if (!session.isSelectionDefined(BukkitAdapter.adapt(targetWorld))) {
+                return null;
+            }
+            return session.getSelection(BukkitAdapter.adapt(targetWorld));
         } catch (IncompleteRegionException | RuntimeException ignored) {
             return null;
         }
+    }
+
+    /**
+     * @return объём выделения или {@code null}, если выделение не задано
+     * либо задано в другом мире.
+     */
+    public @Nullable Long volume(@NotNull Player player, @NotNull World targetWorld) {
+        Region selection = selection(player, targetWorld);
+        return selection == null ? null : Math.max(0L, selection.getVolume());
     }
 }

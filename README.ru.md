@@ -4,7 +4,8 @@
 > Стандартные конфиги теперь на английском; русские шаблоны находятся в
 > [`docs/ru`](docs/ru). Проект распространяется по лицензии GNU GPL v3.0.
 
-Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms.
+Дополнение к WorldGuard для Paper **1.21.11**: лимиты приватов по группам LuckPerms
+и визуализация выделения частицами. Совместимо с **FastAsyncWorldEdit**.
 
 ## Возможности
 
@@ -13,6 +14,9 @@
 - **Лимит суммарного объёма** — сумма всех приватов игрока.
 - **Ограничение флагов WorldGuard** — белый/чёрный список флагов для каждой группы. Проверка WGExtender не зависит от стандартных `worldguard.region.flag.*` прав: запрещённый группой флаг нельзя поставить, даже имея права WorldGuard. При этом WGExtender ничего не разрешает в обход WorldGuard — его собственные проверки остаются.
 - **Гибкий выбор группы** — самая приоритетная группа LuckPerms (по весу) или primary-группа.
+- **Контур выделения частицами** — все 12 рёбер кубоида видны со всех сторон.
+  Для больших выделений количество частиц автоматически уменьшается.
+  Работает с WorldEdit и FastAsyncWorldEdit.
 - **HEX, Legacy `&`, MiniMessage и Hover/Click** во всех сообщениях.
 - **Библиотеки из `plugin.yml`** — Paper сам скачивает и подключает `commons-text` (раздел `libraries`).
 - **Bootstrap-класс** — вся инициализация вынесена в `WGExtenderBootstrap`.
@@ -26,9 +30,11 @@
 | Java | 21 |
 | WorldGuard | 7.0.17 (последняя ветка для 1.21.11) |
 | WorldEdit | 7.3.18 |
+| FastAsyncWorldEdit | 2.16.3 (опционально, заменяет WorldEdit) |
 | LuckPerms | 5.x |
 
 WorldGuard и LuckPerms обязательны (`depend` в `plugin.yml`).
+FAWE предоставляет WorldEdit API, поэтому работает как замена WorldEdit.
 
 ## Сборка
 
@@ -36,7 +42,7 @@ WorldGuard и LuckPerms обязательны (`depend` в `plugin.yml`).
 mvn clean package
 ```
 
-Готовый файл: `target/WGExtender-1.0.0.jar`.
+Готовый файл: `target/WGExtender-1.1.0.jar`.
 Maven-зависимости WorldGuard/WorldEdit/LuckPerms не шейдятся — они берутся с сервера. `commons-text` подключается Paper из `libraries`.
 
 ## Конфигурация
@@ -50,6 +56,15 @@ settings:
   region-scope: GLOBAL            # GLOBAL | PER_WORLD
   enforce-redefine: true
   allow-flag-unset: true
+
+selection-visualizer:
+  enabled: true
+  update-interval-ticks: 10
+  spacing: 1.0
+  max-particles: 512
+  max-selection-distance: 128.0
+  dust-color: "#00E5FF"
+  dust-size: 1.0
 
 limits:
   default:
@@ -68,6 +83,13 @@ limits:
 - `region-scope: GLOBAL` считает приваты во всех мирах; `PER_WORLD` — отдельно в мире, где создаётся приват.
 - `flags.allow`: пустой список означает «разрешены все, кроме `deny`». `"*"` разрешает все флаги. `deny` имеет приоритет над `allow`. Поддерживаются glob-шаблоны, например `greet*`.
 - `allow-flag-unset`: разрешает снять флаг, который сейчас запрещён (полезно после смены группы).
+- `selection-visualizer.enabled`: рисовать контур текущего выделения частицами.
+- `update-interval-ticks`: период обновления, `10` тиков = 0,5 секунды.
+- `spacing`: примерное расстояние между частицами; для больших выделений шаг увеличивается.
+- `max-particles`: максимальное количество частиц за обновление.
+- `max-selection-distance`: не рисовать контур, если игрок слишком далеко (`0` — без проверки).
+- `dust-color`, `dust-size`: цвет и размер частиц `DUST`.
+- Право `wgextender.selection.visualize` (по умолчанию `true`) управляет показом контура.
 
 ## Команды и права
 
@@ -86,6 +108,7 @@ limits:
 | `wgextender.bypass.regions` | `false` |
 | `wgextender.bypass.volume` | `false` |
 | `wgextender.bypass.flags` | `false` |
+| `wgextender.selection.visualize` | `true` |
 
 Игрок может смотреть свои лимиты без административных прав. Права WorldGuard на `/rg claim`, `/rg define`, `/rg flag` продолжают действовать как обычно — WGExtender только добавляет ограничения сверху.
 
@@ -116,6 +139,10 @@ WorldGuard 7 не предоставляет событий создания/и�
 
 Для `claim`/`define` проверяются лимит количества, размер нового региона и суммарный объём. Для `redefine` — новый размер и суммарный объём. Для `flag` — политика флагов группы.
 
+Контур выделения строится через стандартный WorldEdit API и обновляется отдельной
+задачей каждые полсекунды. Поэтому изменения через `//pos1`, `//pos2` и клики
+деревянным топориком автоматически отображаются и в WorldEdit, и в FAWE.
+
 ### Ограничения подхода
 
 - Команды, создающие регионы напрямую через WorldGuard API из других плагинов, не перехватываются.
@@ -140,5 +167,7 @@ me.demro.wgextender
 ├── listener/RegionCommandParser.java
 ├── region/RegionUsageService.java
 ├── region/RegionSelectionService.java
+├── visual/SelectionOutlineBuilder.java
+├── visual/SelectionVisualizer.java
 └── util/TextUtil.java
 ```

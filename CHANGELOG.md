@@ -2,6 +2,18 @@
 
 All notable changes to WGExtender are documented in this file.
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- Particle outline for the player's current WorldEdit selection.
+- All twelve cuboid edges are visualized from every side.
+- Automatic particle thinning for large selections with a configurable cap.
+- Per-player permission `wgextender.selection.visualize`.
+- Configuration section `selection-visualizer` with interval, spacing, distance,
+  color and particle count settings.
+- Compatibility with FastAsyncWorldEdit 2.16.3 through the standard WorldEdit API.
+
 ## [1.0.0] - 2026-11-30
 
 First public release.

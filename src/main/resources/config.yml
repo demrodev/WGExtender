@@ -28,6 +28,29 @@ settings:
   # Print verbose limit decisions to the server console.
   debug: false
 
+# Particle outline of the player's current WorldEdit selection.
+# Works with WorldEdit and FastAsyncWorldEdit (FAWE).
+selection-visualizer:
+  enabled: true
+
+  # Refresh interval in ticks (20 ticks = 1 second).
+  update-interval-ticks: 10
+
+  # Approximate distance between particles in blocks.
+  # The step is increased automatically for very large selections.
+  spacing: 1.0
+
+  # Maximum number of particles per refresh.
+  max-particles: 512
+
+  # Do not draw the outline when the player is farther than this distance
+  # from the selection box. 0 disables the distance check.
+  max-selection-distance: 128.0
+
+  # DUST particle color and size.
+  dust-color: "#00E5FF"
+  dust-size: 1.0
+
 # Group limits. The key is a LuckPerms group name (case-insensitive).
 # If a player inherits multiple groups, group-selection controls which one wins.
 limits:

@@ -10,6 +10,7 @@ import me.demro.wgextender.listener.RegionCommandGuard;
 import me.demro.wgextender.listener.RegionCommandListener;
 import me.demro.wgextender.region.RegionSelectionService;
 import me.demro.wgextender.region.RegionUsageService;
+import me.demro.wgextender.visual.SelectionVisualizer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.Plugin;
@@ -31,6 +32,7 @@ public final class WGExtenderBootstrap {
     private RegionSelectionService selectionService;
     private RegionCommandGuard commandGuard;
     private RegionCommandListener commandListener;
+    private SelectionVisualizer selectionVisualizer;
 
     public WGExtenderBootstrap(@NotNull WGExtender plugin) {
         this.plugin = plugin;
@@ -51,11 +53,13 @@ public final class WGExtenderBootstrap {
         this.commandGuard = new RegionCommandGuard(plugin, config, messages,
                 limitResolver, usageService, selectionService);
         this.commandListener = new RegionCommandListener(plugin, commandGuard, messages);
+        this.selectionVisualizer = new SelectionVisualizer(plugin, config, selectionService);
 
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(commandListener, plugin);
 
         registerCommand();
+        selectionVisualizer.start();
 
         plugin.getLogger().info("WGExtender включён. Групп: " + config.getGroups().size()
                 + ", режим: " + config.getGroupSelectionMode()
@@ -63,6 +67,9 @@ public final class WGExtenderBootstrap {
     }
 
     public void stop() {
+        if (selectionVisualizer != null) {
+            selectionVisualizer.stop();
+        }
         plugin.getLogger().info("WGExtender выключен.");
     }
 
@@ -73,6 +80,9 @@ public final class WGExtenderBootstrap {
 
         config.load();
         messages.load();
+        if (selectionVisualizer != null) {
+            selectionVisualizer.reload();
+        }
 
         plugin.getLogger().info("WGExtender перезагружен. Групп: " + config.getGroups().size()
                 + ", fallback: " + config.getFallbackLimit().getGroup() + ".");
